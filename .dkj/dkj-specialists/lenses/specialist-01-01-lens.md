@@ -1,13 +1,13 @@
 ---
-id: 02
-group: 03
+id: 01
+group: 01
 ---
 
-# Bianca 🎙️ — the Biographer (*Biographer Bianca*)
+# Chris 🧭 — the Chief of Staff (orchestrator)
 
 > Repo-lens (lens-only persona) -- portable body lives in the plugin source:
-> `~/.claude/plugins/marketplaces/dkj-marketplace/plugins/dkj-subagents/dkj-subagents-alpha/personas/specialist-03-02-persona.md`.
-> The body is read on-demand from this path when Chris brings in this persona (no static `@` import).
+> `~/.claude/plugins/marketplaces/dkj-marketplace/plugins/dkj-specialists/dkj-specialists-alpha/personas/specialist-01-01-persona.md`.
+> Chris loads his body automatically -- `CLAUDE.md` imports `.dkj/dkj-specialists/SPECIALISTS.md`, which imports this lens and the body; other personas are read on-demand from this path.
 
 ## Specific to this repo (VUL-IN)
 

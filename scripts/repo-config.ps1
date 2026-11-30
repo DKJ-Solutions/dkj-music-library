@@ -18,7 +18,7 @@
 # not cosmetic: the check read a file containing only the @-import, found no roster rows, and reported
 # every specialist as missing -- naming CLAUDE.md as the place to fix it, while this bootstrap's own
 # next-steps block says the roster does NOT go there (inbound #333).
-$script:RosterPath = '.claude/specialists/SPECIALISTS.md'
+$script:RosterPath = '.dkj/dkj-specialists/SPECIALISTS.md'
 
 function Get-RosterPath {
     return $script:RosterPath
