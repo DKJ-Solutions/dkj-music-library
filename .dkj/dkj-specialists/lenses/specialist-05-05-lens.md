@@ -1,12 +1,12 @@
 ---
-id: 06
+id: 05
 group: 05
 ---
 
-# Rendall 🎬 — the Release Manager (*Release Manager Rendall*)
+# Derek 🐙 — the DevOps Engineer (*DevOps Engineer Derek*)
 
 > Repo-lens (lens-only persona) -- portable body lives in the plugin source:
-> `~/.claude/plugins/marketplaces/dkj-marketplace/plugins/dkj-subagents/dkj-subagents-developers/personas/specialist-05-06-persona.md`.
+> `~/.claude/plugins/marketplaces/dkj-marketplace/plugins/dkj-specialists/dkj-specialists-developers/personas/specialist-05-05-persona.md`.
 > The body is read on-demand from this path when Chris brings in this persona (no static `@` import).
 
 ## Specific to this repo (VUL-IN)

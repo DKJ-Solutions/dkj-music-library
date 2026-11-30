@@ -39,19 +39,31 @@
 
 ### PLAN
 
+Move this repo to the specialist team family's new names, `dkj-specialists-*` (dkj-marketplace #4618,
+released in 8.0.0). Until it lands, the old `dkj-subagents-*` names load deprecated stubs. Parked until
+that release is out, then the owner installs the new plugins on each machine.
+
 ### CREATE
 
-- [ ] TODO: the first step of this branch
+- [x] `migrate-team-family.ps1 -Apply`: the seam moves from `.claude/specialists/` to `.dkj/dkj-specialists/` (through `move-seam`), and the `enabledPlugins` keys, the Chris import and the quoted plugin names take the new names
+- [x] Prose that names the seam's current path, and links into the moved seam, repointed by hand
 
 ### TEST
 
+- [x] The migration's own import check: every `@`-import resolves once the marketplace clone holds 8.0.0 (on this machine the clone is still 7.10.0, so the Chris import reads as dead until `claude plugin marketplace update dkj-marketplace`)
+
 ### DEPLOY: feat/migrate-team-family
 
-**Score:**
+The specialists now load under their new plugin names, `dkj-specialists-*`, and the specialists folder
+moved from `.claude/specialists/` to `.dkj/dkj-specialists/`. Nothing changes in what the app does.
+
+**Score:** 1
 
 #### What makes this deploy extra special
 
-**Score:**
+N/A -- nobody who uses this app can see it; it changes how the specialists load in this repo only.
+
+**Score:** N/A
 
 #### Pull Request
 

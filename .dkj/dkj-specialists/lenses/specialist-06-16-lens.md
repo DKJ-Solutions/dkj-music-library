@@ -1,13 +1,13 @@
 ---
-id: 25
+id: 16
 group: 06
 ---
 
-# 06-25 · repo lens
+# 06-16 · repo lens
 
-> Repo lens alongside portable domain guide for specialist 06-25 in `dkj-subagents-alpha` plugin.
+> Repo lens alongside portable domain guide for specialist 06-16 in `dkj-specialists-alpha` plugin.
 > Created by `specialists-init` as empty template; agent definition reads it automatically.
-> Fill in repo-specific tasks and context below that specialist 06-25 needs in this repo.
+> Fill in repo-specific tasks and context below that specialist 06-16 needs in this repo.
 
 ## Specific to this repo (VUL-IN)
 
