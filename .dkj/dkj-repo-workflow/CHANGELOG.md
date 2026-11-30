@@ -2,7 +2,28 @@
 
 ## [Unreleased]
 
-**37 / 50 minor entries** <!-- pending-tally -->
+**37 / 51 minor entries** <!-- pending-tally -->
+
+### DEPLOY: feat/migrate-team-family · 20261130-192010Z
+
+The specialists now load under their new plugin names, `dkj-specialists-*`, and the specialists folder
+moved from `.claude/specialists/` to `.dkj/dkj-specialists/`. Nothing changes in what the app does.
+
+**Score:** 1
+
+#### What makes this deploy extra special
+
+N/A -- nobody who uses this app can see it; it changes how the specialists load in this repo only.
+
+**Score:** N/A
+
+#### Pull Request
+
+Migrate to the dkj-specialists team-family names (dkj-marketplace #4618)
+
+[PR #183](https://github.com/DKJ-Solutions/dkj-music-library/pull/183)
+
+---
 
 ### DEPLOY: docs/172-adopt-priya-uma · 20261118-201834Z
 
