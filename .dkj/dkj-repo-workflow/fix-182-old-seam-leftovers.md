@@ -39,21 +39,37 @@
 
 ### PLAN
 
+#### Status
+
+#182 asked for the move to the `dkj-specialists` team family. That migration already landed in #183
+(plugin keys, imports, seam in `.dkj/dkj-specialists/`). This branch closes #182 and fixes the one
+leftover reference the migration reports but deliberately leaves to a person.
+
 ### CREATE
 
-- [ ] TODO: the first step of this branch
+- [x] Dry run of `migrate-team-family.ps1`: seam already in place, nothing to migrate, one `[REVIEW]` line
+- [x] Repoint the comment in `scripts/repo-config.ps1:400` to `.dkj/dkj-specialists/lenses/`
+- [x] Grep the repo for `dkj-subagents` and `.claude/specialists`: only `CHANGELOG.md` (history) and
+  `.dkj/dkj-specialists/always-on-baseline.json` (gate-owned, "do not hand-edit", only read above the
+  100,000 B ceiling) remain, both left as they are
 
 ### TEST
 
+- [x] Lint and tests via open-pr
+
 ### DEPLOY: fix/182-old-seam-leftovers
 
-**Score:**
+N/A -- one comment in a config script now points at the folder where the specialists actually live.
+Nothing changes in what the app does.
+
+**Score:** 1
 
 #### What makes this deploy extra special
 
-**Score:**
+N/A -- nobody who uses this app can see it.
+
+**Score:** N/A
 
 #### Pull Request
 
 Repoint the last reference to the old specialists seam
-

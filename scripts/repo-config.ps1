@@ -397,7 +397,7 @@ function Get-AlwaysOnBudget {
 
 # --- The triage-priority labels every dkj-policy consumer is invited to share (issue #1895) ---------
 #
-# THE GAP. `.claude/specialists/lenses/specialist-01-01-lens.md` already prescribes a priority label on
+# THE GAP. `.dkj/dkj-specialists/lenses/specialist-01-01-lens.md` already prescribes a priority label on
 # every issue filed HERE -- 'prio-1' (lowest) through 'prio-4' (highest) -- but until now that scale
 # was prose in one family's page and `dkj-policy` itself knew none of it. #1895 (split from #1843)
 # asked three questions, and Dave answered all three on September 12, 2026:
