@@ -2,7 +2,28 @@
 
 ## [Unreleased]
 
-**37 / 51 minor entries** <!-- pending-tally -->
+**37 / 52 minor entries** <!-- pending-tally -->
+
+### DEPLOY: fix/182-old-seam-leftovers · 20261130-232025Z
+
+N/A -- one comment in a config script now points at the folder where the specialists actually live.
+Nothing changes in what the app does.
+
+**Score:** 1
+
+#### What makes this deploy extra special
+
+N/A -- nobody who uses this app can see it.
+
+**Score:** N/A
+
+#### Pull Request
+
+Repoint the last reference to the old specialists seam
+
+[PR #184](https://github.com/DKJ-Solutions/dkj-music-library/pull/184)
+
+---
 
 ### DEPLOY: feat/migrate-team-family · 20261130-192010Z
 
