@@ -2,7 +2,27 @@
 
 ## [Unreleased]
 
-**41 / 57 minor entries** <!-- pending-tally -->
+**42 / 58 minor entries** <!-- pending-tally -->
+
+### DEPLOY: fix/193-unescape-descriptions · 20261231-135033Z
+
+A playlist description from Spotify is stored as plain text. Spotify sends it HTML-escaped, so a description with an ampersand never counted as in sync with the mix, also right after it was written. The stored descriptions are corrected by the next Spotify sync (#193).
+
+**Score:** 2
+
+#### What makes this deploy extra special
+
+After the next sync, the drum and bass playlists no longer show as outdated for their ampersand alone; that was the only reason for 7 of them.
+
+**Score:** 3
+
+#### Pull Request
+
+Unescape playlist descriptions from Spotify
+
+[PR #194](https://github.com/DKJ-Solutions/dkj-music-library/pull/194)
+
+---
 
 ### DEPLOY: fix/189-description-volume · 20261231-134602Z
 
