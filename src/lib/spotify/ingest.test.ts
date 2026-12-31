@@ -358,6 +358,17 @@ describe("buildSnapshot", () => {
     expect(types).toContain("playlist_forbidden");
   });
 
+  it("bewaart een HTML-escaped beschrijving als gewone tekst (#193)", async () => {
+    const escaped = "Liquid Drum &amp; Bass · Green Light (f) · Vol. 1 · 20210426 — Dave&#x27;s &quot;mix&quot; &amp;lt; &#38; &#x110000;";
+    mockedFetchAllPages.mockResolvedValueOnce([rawPlaylist({ description: escaped })]).mockResolvedValueOnce([]);
+
+    const snapshot = await buildSnapshot();
+
+    expect(snapshot.playlists[0].description).toBe(
+      "Liquid Drum & Bass · Green Light (f) · Vol. 1 · 20210426 — Dave's \"mix\" &lt; & &#x110000;"
+    );
+  });
+
   it("hergebruikt de vorige tracks (i.p.v. leeg) bij 403 als er al een eerdere snapshot was", async () => {
     const previous: Snapshot = {
       syncedAt: "2026-01-01T00:00:00Z",
