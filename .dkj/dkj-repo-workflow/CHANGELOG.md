@@ -2,7 +2,27 @@
 
 ## [Unreleased]
 
-**42 / 58 minor entries** <!-- pending-tally -->
+**43 / 59 minor entries** <!-- pending-tally -->
+
+### DEPLOY: feat/181-music-mood-heatmap · 20261231-141743Z
+
+The dashboard opens with a heatmap of the whole Music Mood Colours grid: five tempos by four variants by eight colours, with the number of tracks in each group. A darker or stronger shade means more tracks, and a dashed cell is a group that is still empty. A line under the grid counts the tracks that are not placed yet, with links to the ones missing a tempo or an album. The track register can now be opened on a tempo and album from a link (#181).
+
+**Score:** 3
+
+#### What makes this deploy extra special
+
+One view shows which groups have enough tracks for a mix and which are still empty. Clicking a cell opens exactly those tracks in the register, replacing the filter that was saved there.
+
+**Score:** 4
+
+#### Pull Request
+
+Dashboard: a Music Mood Colours heatmap
+
+[PR #195](https://github.com/DKJ-Solutions/dkj-music-library/pull/195)
+
+---
 
 ### DEPLOY: fix/193-unescape-descriptions · 20261231-135033Z
 
