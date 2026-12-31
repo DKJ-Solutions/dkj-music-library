@@ -31,7 +31,7 @@ Decision on #185 (December 31, 2026): 28 older mixes stay in the colour buckets 
 - [x] On the owner's look (2026-12-31), Spotify and mp3 locations are told apart: every mix has a column "Op Spotify" and a column "Mp3 op pc" (`src/lib/mixes/mixFiles.ts`), and the groups say "Spotify-emmer".
 - [x] `scanMusicFolder` skips the recycle bin and `System Volume Information`, so a whole drive can be the music folder.
 - [x] The two compact grids of the bridge no longer reserve a track for a hidden column, which broke the page below 860px.
-- [ ] The owner's look at the bridge page with the two columns.
+- [~] The owner's look at the bridge page with the two columns: approved by Dave on 2026-12-31, on the running page /compare/playlists-mixes.
 
 #### Track IDs, in mix order
 
