@@ -7,7 +7,7 @@ group: 01
 
 > Repo-lens (lens-only persona) -- portable body lives in the plugin source:
 > `~/.claude/plugins/marketplaces/dkj-marketplace/plugins/dkj-specialists/dkj-specialists-alpha/personas/specialist-01-01-persona.md`.
-> Chris loads his body automatically -- `CLAUDE.md` imports `.dkj/dkj-specialists/SPECIALISTS.md`, which imports this lens and the body; other personas are read on-demand from this path.
+> Chris loads his body automatically -- `CLAUDE.md` imports `.dkj/dkj-specialists/dkj-specialists.md`, which imports this lens and the body; other personas are read on-demand from this path.
 
 ## Specific to this repo (VUL-IN)
 

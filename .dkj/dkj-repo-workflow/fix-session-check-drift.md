@@ -22,17 +22,31 @@
 
 ### CREATE
 
-- [ ] TODO: the first step of this branch
+- [x] Roster row and lens scaffold for specialist 04-34 (Iris); roster renamed to `dkj-specialists.md`, with its import, seam path and lens reference
+- [x] `Get-TriageLabels` replaced with the blueprint's text; the label `awaiting-session-dev` created on the tracker
+- [x] Four CI runners regenerated from the v8.23.0 templates; `verify-resolved.yml` and `repo-settings.yml` pinned to the same release
+- [x] `GH_CONFIG_DIR` set for this checkout only, in the untracked `.claude/settings.local.json`
 
 ### TEST
 
+- [x] `check-roster-sync`: 0 errors; `check-script-contract`: 0 errors; `check-git-identity`: OK
+- [x] `npm run lint`: 0 errors; `npm run typecheck`: clean
+
 ### DEPLOY: fix/session-check-drift
 
-**Score:**
+The session start reports no errors any more. Specialist 04-34 (Iris) is in the roster and has a lens,
+and the roster file is now `dkj-specialists.md`. The triage labels match the shared set, with
+`awaiting-session-dev` added. All CI runners use the shared scripts of v8.23.0 instead of v7.0.0: the fold
+retries when the trunk moves during a run, and merge-on-green records a refused pull request so that the
+next one gets its turn.
+
+**Score:** 2
 
 #### What makes this deploy extra special
 
-**Score:**
+Nothing changes for somebody using the app; this is repo tooling only.
+
+**Score:** N/A
 
 #### Pull Request
 

@@ -39,3 +39,4 @@ The orchestrator (Chris) is always loaded -- portable body from plugin install a
 | **Auden** #30 | Academic & Long-form Writer — long, structured, argued content from researched material. | [`specialist-06-30-lens.md`](lenses/specialist-06-30-lens.md) |
 | **Priya** #31 | Product Owner / Product Manager — vision, user stories with acceptance criteria, backlog order and scope. | [`specialist-02-31-lens.md`](lenses/specialist-02-31-lens.md) |
 | **Uma** #32 | UX Designer / UX Researcher — user research, flows, wireframes and a clickable prototype. | [`specialist-04-32-lens.md`](lenses/specialist-04-32-lens.md) |
+| **Iris** #34 | Concept Developer — generates a broad set of distinct ideas, then clusters and shortlists them. | [`specialist-04-34-lens.md`](lenses/specialist-04-34-lens.md) |
