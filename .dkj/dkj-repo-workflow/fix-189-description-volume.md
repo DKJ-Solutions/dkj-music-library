@@ -22,17 +22,24 @@
 
 ### CREATE
 
-- [ ] TODO: the first step of this branch
+- [x] `formatMixDescription` and `compareDescription` use `spotifyVolumeOf`, the number the playlist name carries.
 
 ### TEST
 
+- [x] A test pins mix 20260615: Vol. 6 is in sync, Vol. 1 (the website's number) is outdated.
+- [x] Measured on the current snapshot: 15 of the 42 matched playlists now show an outdated volume.
+
 ### DEPLOY: fix/189-description-volume
 
-**Score:**
+The playlist description the app writes carries the Spotify `Vol.` number, the same one as the playlist name, instead of the website's. Fifteen existing descriptions still hold the website number and now show as outdated; they change on Spotify only when the write button on the mix bridge is used (#189).
+
+**Score:** 3
 
 #### What makes this deploy extra special
 
-**Score:**
+Name and description of a playlist no longer contradict each other once the fifteen outdated descriptions are written from the mix bridge.
+
+**Score:** 3
 
 #### Pull Request
 
