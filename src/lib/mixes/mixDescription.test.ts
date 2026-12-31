@@ -46,6 +46,17 @@ describe("formatMixDescription", () => {
     expect(formatMixDescription(makeMix())).toBe("Tech House · Red Light (m) · Vol. 6 · 20260615");
   });
 
+  // Mix 20260615: Vol. 1 op de website, Vol. 6 op Spotify en dus ook in de playlistnaam (#189).
+  it("schrijft het Spotify-nummer, en meldt een beschrijving met het nummer van de website als verouderd", () => {
+    const mix = makeMix({ volume: 1, volumeSpotify: 6 });
+    expect(formatMixDescription(mix)).toBe("Tech House · Red Light (m) · Vol. 6 · 20260615");
+    expect(compareDescription("Tech House · Red Light (m) · Vol. 6 · 20260615", mix).state).toBe("in-sync");
+    expect(compareDescription("Tech House · Red Light (m) · Vol. 1 · 20260615", mix)).toEqual({
+      state: "outdated",
+      diffs: [{ field: "volume", inDescription: "1", inMix: "6" }],
+    });
+  });
+
   it("laat lege velden weg in plaats van een leeg segment te tonen", () => {
     // Een legacy-entry zonder subgenre en zonder volume. "Blue Full (f) · 20240408" is leesbaar;
     // " · Blue Full (f) · Vol.  · 20240408" niet.

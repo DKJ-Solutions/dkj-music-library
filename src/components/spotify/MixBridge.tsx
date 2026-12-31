@@ -287,7 +287,7 @@ function MixLinkRow({ link }: { link: MixLink }) {
 
       <span className="mix-bpm">
         {mix.bpm ?? "—"}
-        {/* De JSON draagt de échte BPM (uit de audio-bestandsnaam); de app gokt er een op de
+        {/* De JSON draagt de échte BPM (toBpm in mixStore.ts); de app gokt er een op de
             playlistnaam. Wijken ze af, dan is de gok fout -- niet de mix. */}
         {link.bpmMismatch && (
           <em title={`De app gokt ${playlist?.guessedBpm} bpm op de playlistnaam`}>

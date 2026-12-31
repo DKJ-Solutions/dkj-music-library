@@ -2,7 +2,47 @@
 
 ## [Unreleased]
 
-**39 / 55 minor entries** <!-- pending-tally -->
+**41 / 57 minor entries** <!-- pending-tally -->
+
+### DEPLOY: fix/189-description-volume · 20261231-134602Z
+
+The playlist description the app writes carries the Spotify `Vol.` number, the same one as the playlist name, instead of the website's. Fifteen existing descriptions still hold the website number and now show as outdated; they change on Spotify only when the write button on the mix bridge is used (#189).
+
+**Score:** 3
+
+#### What makes this deploy extra special
+
+Name and description of a playlist no longer contradict each other once the fifteen outdated descriptions are written from the mix bridge.
+
+**Score:** 3
+
+#### Pull Request
+
+Write the Spotify Vol. number in playlist descriptions
+
+[PR #192](https://github.com/DKJ-Solutions/dkj-music-library/pull/192)
+
+---
+
+### DEPLOY: fix/179-mix-bpm-field · 20261231-134159Z
+
+A mix's BPM comes from the `bpm` field of the mix source; the file name is only the fallback. It corrects mix 20220606, a drum and bass mix whose file name says 128 (#179).
+
+**Score:** 2
+
+#### What makes this deploy extra special
+
+The Cyan Light (f) drum and bass mix now shows 176 BPM instead of 128.
+
+**Score:** 2
+
+#### Pull Request
+
+Read a mix's BPM from the bpm field of the mix source
+
+[PR #191](https://github.com/DKJ-Solutions/dkj-music-library/pull/191)
+
+---
 
 ### DEPLOY: fix/180-track-tokens-diacritics · 20261231-133726Z
 
