@@ -26,7 +26,7 @@ cells move into the wrong track.
 ### CREATE
 
 - [x] `_missing-mixes.scss` and `_dashboard.scss`: the compact grids list only the visible columns, and the comment that prescribed the zero-width tracks says why not.
-- [ ] The owner's look at both tables on a narrow window.
+- [~] The owner's look at both tables on a narrow window: approved by Dave on 2026-12-31, on the running pages /spotify/playlists/manager and /spotify/dashboard.
 
 ### TEST
 
