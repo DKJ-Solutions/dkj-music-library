@@ -20,6 +20,9 @@
 // zitten aan de staart, dus de koppeling verandert er niet door; zie spotifyId.ts voor de vorm en voor
 // de blokkade als de bron zichzelf daar tegenspreekt.
 //
+// `Vol.` IS HET SPOTIFY-NUMMER (`volume_spotify`, #189), hetzelfde als in de playlistnaam: het nummer van
+// de website telt per genre-familie en kan dus een ander zijn. Zie spotifyVolumeOf in matchMixes.ts.
+//
 // HET LAATSTE SEGMENT IS DE SLEUTEL, EN DAT KAN ALLEEN DOOR DE POSITIE. Het oudste formaat schreef
 // `mix:20260615`, juist omdat een los getal van acht cijfers ook een datum in een gewone beschrijving
 // kan zijn (zie mixIdTag.ts). Sindsdien is de plek het bewijs: alleen het LAATSTE `·`-segment van het
@@ -31,6 +34,7 @@
 import type { Mix } from "./types";
 import { isKeySegment, KEY_SEGMENT, MIX_ID_TAG_PATTERN } from "./mixIdTag";
 import { descriptionKeyOf } from "./spotifyId";
+import { spotifyVolumeOf } from "./matchMixes";
 
 /** Het scheidingsteken tussen de segmenten. Een midden-punt met spaties eromheen, precies zoals de
  *  veldspec van de mix-bron het voorschrijft ("use middle dot ·, not hyphen, not dash"). */
@@ -73,10 +77,11 @@ export function formatMixDescription(mix: Mix): string {
     .filter((deel): deel is string => Boolean(deel))
     .join(" ");
 
+  const volume = spotifyVolumeOf(mix);
   const segmenten = [
     mix.subgenre,
     dimensies || null,
-    mix.volume !== null ? `Vol. ${mix.volume}` : null,
+    volume !== null ? `Vol. ${volume}` : null,
     descriptionKeyOf(mix),
   ].filter((deel): deel is string => Boolean(deel));
 
@@ -253,10 +258,11 @@ export function compareDescription(
   vergelijk("color", geparsed.color, mix.color);
   vergelijk("power", geparsed.density, mix.density);
   vergelijk("frequency", geparsed.gender, mix.gender);
+  const volume = spotifyVolumeOf(mix);
   vergelijk(
     "volume",
     geparsed.volume !== null ? String(geparsed.volume) : null,
-    mix.volume !== null ? String(mix.volume) : null
+    volume !== null ? String(volume) : null
   );
   // De sleutel achteraan. Hier is `descriptionKeyOf` de maat en niet `mix.spotifyId` zelf: spreekt de
   // bron zichzelf tegen, dan is het kale ID de juiste waarde en hoort een beschrijving die dát draagt
