@@ -83,6 +83,15 @@ describe("trackTokens", () => {
     expect(tokens.has("vip")).toBe(false);
   });
 
+  it("maakt geen verschil tussen een naam met en zonder accenten (#180)", () => {
+    const zonder = trackTokens(["Rene LaVice - Cold Crush"]);
+
+    expect(zonder.has("rene")).toBe(true);
+    expect(trackTokens(["René LaVice – Cold Crush (feat. Gydra)"])).toEqual(zonder);
+    // Dezelfde naam, maar dan met het accent als los teken (NFD).
+    expect(trackTokens(["Rene\u0301 LaVice - Cold Crush"])).toEqual(zonder);
+  });
+
   it("levert een lege set voor lege of onbruikbare regels", () => {
     expect(trackTokens([]).size).toBe(0);
     expect(trackTokens(["", "-", "a b c"]).size).toBe(0);

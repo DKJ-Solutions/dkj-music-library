@@ -22,17 +22,24 @@
 
 ### CREATE
 
-- [ ] TODO: the first step of this branch
+- [x] `trackTokens` folds accents (NFD, combining marks removed) before it strips everything outside a-z and 0-9.
 
 ### TEST
 
+- [x] A test shows René LaVice and Rene LaVice give the same tokens, in composed and decomposed form.
+- [x] Measured on the current snapshot: all 78 mixes keep their link status.
+
 ### DEPLOY: fix/180-track-tokens-diacritics
 
-**Score:**
+The mix matcher treats a name with and without accents as the same word, so René LaVice in one source matches Rene LaVice in the other. Before, the accented word was cut in two and dropped, which lowered the match score of a mix (#180).
+
+**Score:** 2
 
 #### What makes this deploy extra special
 
-**Score:**
+The match percentage of mixes with accented artist names is right. On the current library no mix changes status.
+
+**Score:** 1
 
 #### Pull Request
 
