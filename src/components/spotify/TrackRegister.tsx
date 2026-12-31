@@ -702,7 +702,7 @@ function MoveToMenu({ row, moveTo }: { row: RegisterRow; moveTo: MoveToEdit | nu
             <button
               key={target.id}
               type="button"
-              className="register-menu-item"
+              className="register-menu-item register-menu-choice"
               disabled={!moveTo.enabled}
               onClick={() => {
                 close();

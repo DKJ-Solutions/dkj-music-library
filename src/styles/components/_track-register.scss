@@ -563,6 +563,8 @@ $register-player-height: 97px; // 80px iframe + 2 x 8px padding + 1px rand
 }
 
 .register-menu-item {
+  // Een lange lijst scrolt; zonder deze regel drukt de flexkolom elke regel plat (91 werkbakken, #186).
+  flex-shrink: 0;
   font-size: var(--text-sm);
   padding: 6px 10px;
   border-radius: 6px;

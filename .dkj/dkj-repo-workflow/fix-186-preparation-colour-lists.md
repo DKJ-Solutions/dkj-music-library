@@ -26,7 +26,7 @@ lists, since the `Vol. X` playlists were dissolved on December 23.
 ### CREATE
 
 - [x] `isPreparationPlaylist` recognises a colour list: colour, variant and BPM, and nothing else in the name. Numbered mixes, "DKJ's Heavy Rotation" and artist lists stay out, because this test also decides where the app may write on Spotify.
-- [x] The move menu lists the targets with the same BPM first, now that there are 91 of them.
+- [x] The move menu lists the targets with the same BPM first, now that there are 91 of them. Its rows keep their height and use the menu's own style: a list this long squashed them until they were unreadable.
 - [x] Card, empty state and README describe the colour lists.
 - [ ] The owner's look at the Preparation pages.
 
