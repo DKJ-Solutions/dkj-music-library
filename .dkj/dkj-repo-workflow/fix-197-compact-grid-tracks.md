@@ -20,21 +20,31 @@
 
 ### PLAN
 
+#197: below 720px the missing-mixes and dedup tables hide cells but keep a zero-width track for them, so the visible
+cells move into the wrong track.
+
 ### CREATE
 
-- [ ] TODO: the first step of this branch
+- [x] `_missing-mixes.scss` and `_dashboard.scss`: the compact grids list only the visible columns, and the comment that prescribed the zero-width tracks says why not.
+- [ ] The owner's look at both tables on a narrow window.
 
 ### TEST
 
+- [x] Rendered both tables at 600px wide with the old and the new columns: the reason mark no longer sits on top of the track count, and the headings Tr. and ! are back.
+- [x] The main playlist table is not affected: its cells have an explicit `grid-column`.
+
 ### DEPLOY: fix/197-compact-grid-tracks
 
-**Score:**
+Two tables lost their alignment below 720px, because hidden columns still held a place in the grid.
+
+**Score:** 2
 
 #### What makes this deploy extra special
 
-**Score:**
+On a phone or narrow window, "Ontbreekt op Spotify" and the duplicates table on the dashboard show every number under its own heading.
+
+**Score:** 2
 
 #### Pull Request
 
 Keep the missing-mixes and dedup tables aligned on a narrow screen
-

@@ -191,11 +191,11 @@ $missing-columns: 86px minmax(150px, 2fr) 54px 78px 96px 114px 56px 42px 44px 56
 
 @media (max-width: 720px) {
   // Dezelfde keuze als de hoofdtabel op smal scherm: ID/genre/subgenre/dichtheid/M-V/vol vallen weg, en
-  // bpm, mix, kleur, tracks + de reden blijven staan. Zelfde aanpak ook: 0-brede kolommen + de cellen uit
-  // de flow.
+  // bpm, mix, kleur, tracks + de reden blijven staan. De verborgen cellen krijgen hier geen spoor: anders dan
+  // in de hoofdtabel hebben ze geen vaste grid-column, dus de cellen erna zouden in een 0-breed spoor schuiven (#197).
   .missing-heads,
   .missing-row {
-    grid-template-columns: 82px minmax(120px, 2fr) 50px 0 0 0 0 0 0 56px 32px;
+    grid-template-columns: 82px minmax(120px, 2fr) 50px 56px 32px;
   }
 
   .missing-heads > button:nth-child(4),
