@@ -18,7 +18,7 @@ import { PlaylistSyncButton } from "@/components/spotify/PlaylistSyncButton";
 import { TrackRegister } from "@/components/spotify/TrackRegister";
 import { isPermutation, permuteBy } from "@/lib/library/pendingOrder";
 import { readPlaylistRegister } from "@/lib/library/readRegister";
-import { isPreparationPlaylist } from "@/lib/mixes/preparation";
+import { isPreparationPlaylist, preparationMoveTargets } from "@/lib/mixes/preparation";
 import { getPendingOrder } from "@/lib/spotify/pendingOrderStore";
 import { getRateLimitUntil } from "@/lib/spotify/rateLimitStore";
 import { readSnapshot } from "@/lib/spotify/snapshotStore";
@@ -32,10 +32,7 @@ export default async function PreparationPlaylistPage({ params }: { params: Prom
   const playlist = playlists.find((p) => p.id === id && isPreparationPlaylist(p.name));
   if (!playlist) notFound();
   // De andere werkbakken: daarheen kan een track uit deze verhuizen (Dave, #134; api/spotify/playlist-move).
-  const moveTargets = playlists
-    .filter((p) => p.id !== playlist.id && isPreparationPlaylist(p.name))
-    .map((p) => ({ id: p.id, name: p.name }))
-    .sort((a, b) => a.name.localeCompare(b.name, "nl"));
+  const moveTargets = preparationMoveTargets(playlists, playlist);
 
   // Het register kent per track de playlists waarin hij staat (spotify_playlist), dus dit zijn precies de
   // tracks van deze werkbak zoals de bibliotheek ze kent -- in de volgorde van de playlist op Spotify

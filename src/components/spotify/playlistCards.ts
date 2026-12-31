@@ -1,7 +1,7 @@
 // De playlist-pagina's als card-links, gedeeld door /spotify (de sectie Playlists) en /spotify/playlists.
 // Leest de verrijkte playlists (fase 4) en de snapshot alleen om de wereld-cards en de Preparation-card hun aantal playlists
 // als onderschrift te geven -- server-side, want getEnrichedSnapshot leest van schijf. De Preparation-card
-// linkt naar /mixen/preparation (de werkbakken op "Vol. X") en stond tot 31 oktober 2026 op de hub /mixen.
+// linkt naar /mixen/preparation (de kleurlijsten per BPM) en stond tot 31 oktober 2026 op de hub /mixen.
 import { getEnrichedSnapshot } from "@/lib/spotify/enrichedPlaylists";
 import { countByWorld } from "@/lib/spotify/playlistFilters";
 import { SPOTIFY_WORLDS, WORLD_META } from "@/lib/spotify/classifyWorld";
@@ -51,7 +51,7 @@ const PAGE_CARDS: PageCard[] = [
     href: "/mixen/preparation",
     icon: "list",
     label: pageTitle("/mixen/preparation"),
-    sub: "De Spotify-werkbakken op Vol. X",
+    sub: "De kleurlijsten per BPM, om tracks te ordenen en te verplaatsen",
   },
 ];
 

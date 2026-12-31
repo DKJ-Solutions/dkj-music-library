@@ -50,7 +50,7 @@ beforeEach(() => {
   };
   vi.mocked(readSnapshot).mockReturnValue({
     syncedAt: "x",
-    playlists: [{ id: ID, name: "House Mix Vol. X", snapshotId: "snap1", tracks: items("a", "b", null, "a", "c") }],
+    playlists: [{ id: ID, name: "Green Light (f) 🟢 EDM 128BPM", snapshotId: "snap1", tracks: items("a", "b", null, "a", "c") }],
   } as never);
   vi.mocked(spotifyGet).mockResolvedValue({ snapshot_id: "snap1" });
   vi.mocked(fetchAllPlaylistItems).mockImplementation(async () => items(...live) as never);

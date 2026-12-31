@@ -6,7 +6,8 @@ machine.
 - **Spotify-mirror** (`/spotify`): een read-only back-up van de Spotify-playlists, met doorzoeken,
   groeperen en filteren, een dashboard, de BPM- en wereld-indeling, en de brug naar de DJ Cylow-mixen.
   Alles wat de app naar Spotify terugschrijft staat in `src/lib/spotify/playlistApi.ts`: de naam en
-  beschrijving van een playlist die bij een mix hoort, de volgorde van de tracks in een werkbak (slepen
+  beschrijving van een playlist die bij een mix hoort, de volgorde van de tracks in een werkbak (een
+  kleurlijst zoals "Green Light (f) 🟢 EDM 128BPM"; slepen
   op `/mixen/preparation/<id>`, met Push naar Spotify), en het verplaatsen van een track van de ene werkbak
   naar de andere (het ⇄-menu op dezelfde pagina; de track komt onderaan de doel-werkbak). Verder schrijft
   de app niets naar Spotify. In

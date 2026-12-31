@@ -1,4 +1,4 @@
-// Preparation op /mixen/preparation: één grid met een card-link per Spotify-playlist die op "Vol. X" eindigt
+// Preparation op /mixen/preparation: één grid met een card-link per kleurlijst (kleur + variant + BPM)
 // -- de werkbakken voor mixen die nog gemaakt moeten worden (lib/mixes/preparation.ts), met een stip in de
 // kleur van de playlist op de plek van het icoon. Elke card drilt door naar /mixen/preparation/<id>. De
 // card ernaartoe staat op de hub /mixen, naast Published en Planned.
@@ -33,7 +33,7 @@ export default function MixenPreparationPage() {
           <PageCardGrid cards={cards} />
         ) : (
           <p className="empty-note">
-            {snapshot ? "Er staat geen playlist op Vol. X in de snapshot" : "Nog geen snapshot"} -- start een sync op{" "}
+            {snapshot ? "Er staat geen kleurlijst (kleur, variant en BPM) in de snapshot" : "Nog geen snapshot"} -- start een sync op{" "}
             <Link href="/spotify" className="accent-text">
               /spotify
             </Link>
