@@ -2,7 +2,29 @@
 
 ## [Unreleased]
 
-**44 / 60 minor entries** <!-- pending-tally -->
+**45 / 61 minor entries** <!-- pending-tally -->
+
+### DEPLOY: feat/185-bucket-only-by-design · 20261231-150126Z
+
+The 28 older mixes that live in the colour buckets on purpose no longer count as a gap, so the bridge and the
+playlist manager show only mixes that still need a playlist. The bridge also shows, per mix, where it is on
+Spotify and how many of its tracks have a file in the local music folder.
+
+**Score:** 3
+
+#### What makes this deploy extra special
+
+The comparison page shows which mixes still need their own playlist, without 28 rows nothing has to be done about, and tells per mix which tracks have no mp3 on the pc.
+
+**Score:** 3
+
+#### Pull Request
+
+Record 28 older mixes as bucket-only by design
+
+[PR #198](https://github.com/DKJ-Solutions/dkj-music-library/pull/198)
+
+---
 
 ### DEPLOY: fix/186-preparation-colour-lists · 20261231-142211Z
 
