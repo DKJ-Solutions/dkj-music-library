@@ -1,0 +1,150 @@
+// De heatmap van het Music Mood Colours-raster op /spotify/dashboard (MoodHeatmap.tsx, #181). De tinten zijn
+// domeintokens (--heat-1 t/m --heat-5 in _root.scss); een component leest een kleur alleen als token.
+.mood-scroll {
+  overflow-x: auto;
+}
+
+.mood-grid {
+  width: 100%;
+  min-width: 960px;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 2px;
+}
+
+.mood-grid th,
+.mood-grid td {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.mood-bpm-col {
+  width: 64px;
+}
+
+// Alleen voor een schermlezer: de h2 erboven zegt het al.
+.mood-caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+// Wat ruimte tussen de vier varianten: de eerste kleur van elk blok (kolom 2, 10, 18 en 26).
+.mood-grid tbody td:nth-of-type(8n + 1),
+.mood-grid .mood-colour:nth-of-type(8n + 1),
+.mood-grid .mood-variant {
+  padding-left: 8px;
+}
+
+.mood-grid .mood-variant {
+  padding-bottom: 6px;
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--fg-1);
+  text-align: left;
+}
+
+.mood-grid .mood-colour {
+  height: 72px;
+  vertical-align: bottom;
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-regular);
+  color: var(--primary-muted);
+  text-align: center;
+}
+
+.mood-colour-name {
+  display: inline-block;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.mood-dot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  margin: 4px auto;
+  border-radius: 50%;
+}
+
+.mood-grid .mood-bpm {
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-regular);
+  color: var(--fg-1);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.mood-cell {
+  display: grid;
+  place-items: center;
+  height: 34px;
+  border-radius: 4px;
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-1);
+  text-decoration: none;
+}
+
+.mood-cell:hover,
+.mood-cell:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 1px;
+}
+
+.mood-cell,
+.mood-swatch {
+  &[data-level="0"] {
+    border: 1px dashed var(--accent-line-mix);
+    color: var(--primary-muted);
+  }
+
+  @for $level from 1 through 5 {
+    &[data-level="#{$level}"] {
+      background: var(--heat-#{$level});
+    }
+  }
+
+  &[data-level="5"] {
+    color: var(--bg-1);
+  }
+}
+
+.mood-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: 12px;
+  font-size: var(--text-sm);
+  color: var(--fg-1);
+}
+
+.mood-foot p {
+  margin: 0;
+}
+
+.mood-legend {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-xs);
+}
+
+.mood-legend li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.mood-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+}
