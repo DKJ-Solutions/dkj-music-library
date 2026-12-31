@@ -2,7 +2,27 @@
 
 ## [Unreleased]
 
-**37 / 53 minor entries** <!-- pending-tally -->
+**38 / 54 minor entries** <!-- pending-tally -->
+
+### DEPLOY: fix/178-volume-spotify · 20261231-133318Z
+
+The mix bridge compares a playlist's `Vol.` number with `volume_spotify` from the mix source instead of the website's `volume`. The two number series differ by design on 30 of the 77 mixes, and each linked one was reported as a deviation. Without `volume_spotify` the website number is still used (#178).
+
+**Score:** 3
+
+#### What makes this deploy extra special
+
+The "Vol. wijkt af" count on the mix bridge now lists only playlists whose number is really wrong.
+
+**Score:** 3
+
+#### Pull Request
+
+Compare the playlist Vol. number against volume_spotify
+
+[PR #188](https://github.com/DKJ-Solutions/dkj-music-library/pull/188)
+
+---
 
 ### DEPLOY: fix/session-check-drift · 20261231-131523Z
 
