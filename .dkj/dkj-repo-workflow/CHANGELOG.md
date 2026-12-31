@@ -2,7 +2,27 @@
 
 ## [Unreleased]
 
-**45 / 61 minor entries** <!-- pending-tally -->
+**46 / 62 minor entries** <!-- pending-tally -->
+
+### DEPLOY: fix/197-compact-grid-tracks · 20261231-151137Z
+
+Two tables lost their alignment below 720px, because hidden columns still held a place in the grid.
+
+**Score:** 2
+
+#### What makes this deploy extra special
+
+On a phone or narrow window, "Ontbreekt op Spotify" and the duplicates table on the dashboard show every number under its own heading.
+
+**Score:** 2
+
+#### Pull Request
+
+Keep the missing-mixes and dedup tables aligned on a narrow screen
+
+[PR #199](https://github.com/DKJ-Solutions/dkj-music-library/pull/199)
+
+---
 
 ### DEPLOY: feat/185-bucket-only-by-design · 20261231-150126Z
 
