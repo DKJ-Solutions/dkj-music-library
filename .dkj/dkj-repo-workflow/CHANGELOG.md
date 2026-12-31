@@ -2,7 +2,28 @@
 
 ## [Unreleased]
 
-**43 / 59 minor entries** <!-- pending-tally -->
+**44 / 60 minor entries** <!-- pending-tally -->
+
+### DEPLOY: fix/186-preparation-colour-lists · 20261231-142211Z
+
+Preparation was empty since the `Vol. X` playlists were dissolved. It now shows the colour lists, and dragging and
+moving tracks works there again.
+
+**Score:** 4
+
+#### What makes this deploy extra special
+
+You can order and move tracks from the app again, now straight in the lists per colour, variant and BPM.
+
+**Score:** 4
+
+#### Pull Request
+
+Point Preparation and track moves at the colour lists
+
+[PR #196](https://github.com/DKJ-Solutions/dkj-music-library/pull/196)
+
+---
 
 ### DEPLOY: feat/181-music-mood-heatmap · 20261231-141743Z
 
