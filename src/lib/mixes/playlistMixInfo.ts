@@ -11,6 +11,7 @@
 import type { PlutchikColor } from "@/lib/spotify/plutchikColors";
 import { getMixLinks } from "./mixLinks";
 import type { MixLink } from "./matchMixes";
+import { isBewustAlleenInEmmer } from "./bucketOnlyByDesign";
 import {
   compareDescription,
   type DescriptionFieldDiff,
@@ -96,7 +97,8 @@ export interface PlaylistMixIndex {
   /** Aantal publieke mixen in de bron (`djcylow-react`) met een gevuld `id`-veld -- de noemer waartegen
    *  de tabel haar eigen "met ID"-teller afzet. Legacy-entries zonder `id` tellen niet mee: die kunnen
    *  per definitie geen ID in de tabel opleveren, dus meerekenen zou een verschil laten zien dat
-   *  onoplosbaar is.
+   *  onoplosbaar is. Om dezelfde reden tellen ook de mixen niet mee die bewust alleen in een emmer staan
+   *  (bucketOnlyByDesign.ts, #185).
    *
    *  `null` als er geen enkele mix binnenkwam -- de bron is niet gevonden (of leeg). Dan is er niets om
    *  tegen af te zetten, en een `0` zou op de pagina lezen als "de bron telt nul mixen". Zo verbergt de
@@ -136,6 +138,10 @@ export function buildPlaylistMixIndex(links: readonly MixLink[]): PlaylistMixInd
   for (const link of links) {
     // Elke link staat voor één publieke mix uit de bron -- ook de mixen die géén eigen playlist hebben
     // (bucket-only/unmatched). Dit is dus de brontelling, los van de koppeling hieronder.
+    //
+    // Een mix die bewust alleen in een emmer staat (#185) is geen gat: niet in de noemer, niet in de lijst.
+    if (isBewustAlleenInEmmer(link)) continue;
+
     if (link.mix.id) mixesWithId++;
 
     // Geen exclusieve playlist = geen rij in de tabel die dit ID kan tonen. Precies het verschil dat de

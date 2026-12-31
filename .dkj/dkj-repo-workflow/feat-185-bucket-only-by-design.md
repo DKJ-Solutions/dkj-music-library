@@ -20,21 +20,44 @@
 
 ### PLAN
 
+Decision on #185 (December 31, 2026): 28 older mixes stay in the colour buckets on purpose, 20260726 and
+20230121 get their own playlist, and two stray playlist names lose their `Vol. 1`.
+
 ### CREATE
 
-- [ ] TODO: the first step of this branch
+- [x] `src/lib/mixes/bucketOnlyByDesign.ts`: the 28 mix IDs. A list and not a rule on colour, so a new purple mix without a playlist still shows up as a gap.
+- [x] The bridge shows them in their own group and counter; the playlist manager leaves them out of its gap list and of the total it compares against.
+- [ ] On Spotify: rename the two stray playlists, fill `5Tqvfg7RqWvLqLMi4btny1` for 20230121, create the playlist for 20260726. NOT DONE: the write was refused by the session's permission check. The track IDs are below.
+- [ ] The owner's look at the bridge page.
+
+#### Track IDs, in mix order
+
+20230121, 21 tracks (the mix opens and closes with the same track, listed once):
+
+`7CogUVpkzDtCXufCk81O6O 66JZ2jfZO4VK3XzYiMWdJL 5nwDVjkibVLoyLz3IO7Fcy 0S23RQP36MLHW84SEjL7Im 4r04smKt7Vr5G3a0LRujlB 4P52K6Qjb2wXejwYRY7384 2AGxx8wSEtueOtbjEEjFRv 2LqVNuX608yk4ENnYzdDQC 01YkV5O4QKBeMpHaCv1g1y 5qAAzGJZ4QRJFfF5PNiIgj 6v2AqUbz1cZRNRXogy9rPU 4K6lIHKh6xw38q5MRevq8K 6wsnAOPV0ZU94KbyPSKRLO 3jxjO4UDYlKLqJMr7kPnTz 4ZJ5r3625IvFUaCH91wE0c 56oNNK5s03rLUdD86g0dep 0y5oENxraGnbJWdlY7Brw5 05DRvFX83xJVUavIVaOxVC 6hVVL28igjw28VRFzB4HLK 3HVIVhLYRkfNmBb6gm1Kgn 0MR9AHLS331tQVsBAonjRX`
+
+20260726, 29 tracks ("Black Hole" is on Spotify as the Extended Vocal Mix, not as the Original Vocal Mix):
+
+`2RERxMOucMs0LS33YBGbTX 3HmE1wPQbqWrTt3KOvDhLu 7Hc9Orrm9Ka5WN2puNvM3R 078RYWTtCzEcNCjvdP4yHL 36o0TJgk0pikNQcrkQ3tKN 2NarMp2Dqh9MOCdUK2y7TI 1Jc6WMO5QCnP3kqKdbewxm 5hHPyvkS7RgkgmuCJaJZII 3KWx18uEqBDSYmDqXLIZiV 4ruM7ZgntoMNIj5pm0tARQ 7qZWLlWBO96sIntl8MCxSo 6E6s3RfMHPtsmmRIR0bn1P 52zDirt6CZrC6zCQnVgd6H 3boMHzOqOMFzpTLdeuZftF 1HMrOrLFxCqmvpOOmkgh5f 5MsqpBVGxX0sk0yjTs4cLq 2KAfxMQQD2Wglx51OxZxju 6jtw8sBH0NCmFw7x94s5DF 0TRyEt9LfVZTayk74ZA0gi 1GYW5YnYuoWiPw4ZB4V1lD 7IWfIbP5bZnWLMidzR0BSV 5iGJIAZtqC0LHY3DSU9ANX 4mIc4MPYoOLXwq9y75sQaY 21J81C8T2ZVf0oI6GZ3lQS 66JnS89vNs032KhOIzW1oO 54ZgHj4u65xdfC8XadAIrm 5fGzPMN2xj7vU01qcJOFRy 6eSIIPQmvWbnWjsHp0TvKJ 0cvrdMKVLysxftWLoHBhbd`
 
 ### TEST
 
+- [x] `bucketOnlyByDesign.test.ts`: the size of the list, a mix that does get its own playlist, both counters.
+- [x] The real pages against the snapshot of 2026-12-23: 1 bucket-only, 1 not found, 28 by design; the playlist manager compares 48 against 50 instead of 78.
+
 ### DEPLOY: feat/185-bucket-only-by-design
 
-**Score:**
+The 28 older mixes that live in the colour buckets on purpose no longer count as a gap, so the bridge and the
+playlist manager show only mixes that still need a playlist.
+
+**Score:** 3
 
 #### What makes this deploy extra special
 
-**Score:**
+The comparison page shows which mixes still need their own playlist, without 28 rows nothing has to be done about.
+
+**Score:** 3
 
 #### Pull Request
 
 Record 28 older mixes as bucket-only by design
-

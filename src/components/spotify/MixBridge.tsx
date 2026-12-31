@@ -16,6 +16,7 @@ import {
   type MixLinkStatus,
   type MixMatchCandidate,
 } from "@/lib/mixes/matchMixes";
+import { isBewustAlleenInEmmer } from "@/lib/mixes/bucketOnlyByDesign";
 import { MixTagFixButton } from "./MixTagFixButton";
 import { SpotifyIdSection } from "./SpotifyIdSection";
 import { pageTitle } from "@/lib/pages";
@@ -41,6 +42,12 @@ const STATUS_META: Record<MixLinkStatus, { label: string; hint: string }> = {
 
 const STATUS_ORDER: MixLinkStatus[] = ["own-playlist", "work-queue", "bucket-only", "unmatched"];
 
+/** De groep onder de statussen: geen eigen playlist, en dat is een keuze (#185). */
+const BY_DESIGN_META = {
+  label: "Bewust alleen in een emmer",
+  hint: "De oudere mixen in blauw, paars, Red Full en Cyan Full krijgen geen eigen playlist: hun tracks blijven in de kleur-emmers. Ze tellen dus niet mee als gat.",
+};
+
 function pct(value: number): string {
   return `${Math.round(value * 100)}%`;
 }
@@ -51,6 +58,7 @@ export function MixBridge() {
   const snapshot = readSnapshot();
   const { syncedAt, mixCount, links, unmirroredPlaylists, workBenchCount } = getMixLinks(snapshot);
   const summary = summarizeLinks(links);
+  const byDesign = links.filter(isBewustAlleenInEmmer);
   const spotifyIdPlan = getSpotifyIdPlan(snapshot);
 
   return (
@@ -69,8 +77,8 @@ export function MixBridge() {
             <code>Vol. X</code>
           </strong>{" "}
           is een werkbak met verzamelde tracks voor een mix die nog niet gemaakt is. De controle loopt
-          daarom twee kanten op -- elke mix hoort een genummerde playlist te hebben, én elke genummerde
-          playlist hoort een mix te hebben.
+          daarom twee kanten op -- elke mix hoort een genummerde playlist te hebben, behalve de oudere
+          mixen die bewust alleen in een emmer staan, én elke genummerde playlist hoort een mix te hebben.
         </p>
       </header>
 
@@ -111,6 +119,10 @@ export function MixBridge() {
               <div className="stat">
                 <b>{summary.unmatched}</b>
                 <span>niet gevonden</span>
+              </div>
+              <div className="stat">
+                <b>{summary.byDesign}</b>
+                <span>bewust in een emmer</span>
               </div>
               <div className="stat">
                 <b>{summary.volumeMismatch}</b>
@@ -187,10 +199,11 @@ export function MixBridge() {
           <SpotifyIdSection plan={spotifyIdPlan} />
 
           {STATUS_ORDER.map((status) => {
-            const group = links.filter((l) => l.status === status);
+            const group = links.filter((l) => l.status === status && !isBewustAlleenInEmmer(l));
             if (group.length === 0) return null;
-            return <MixStatusGroup key={status} status={status} links={group} />;
+            return <MixStatusGroup key={status} meta={STATUS_META[status]} links={group} />;
           })}
+          {byDesign.length > 0 && <MixStatusGroup meta={BY_DESIGN_META} links={byDesign} />}
 
           <UnmirroredPlaylists playlists={unmirroredPlaylists} />
         </>
@@ -230,8 +243,7 @@ function UnmirroredPlaylists({ playlists }: { playlists: MixMatchCandidate[] }) 
   );
 }
 
-function MixStatusGroup({ status, links }: { status: MixLinkStatus; links: MixLink[] }) {
-  const meta = STATUS_META[status];
+function MixStatusGroup({ meta, links }: { meta: { label: string; hint: string }; links: MixLink[] }) {
   return (
     <section className="layer">
       <div className="band">

@@ -19,6 +19,7 @@
 //
 // Pure module: geen fs, geen React -- de fs-kant zit in mixStore.ts, het samenstellen in mixLinks.ts.
 import type { Mix } from "./types";
+import { isBewustAlleenInEmmer } from "./bucketOnlyByDesign";
 
 /** Wat de matcher van een playlist nodig heeft -- een smalle projectie, zelfde recept als
  *  ClassifiableWorldPlaylist in spotify/classifyWorld.ts. */
@@ -376,8 +377,11 @@ export function summarizeLinks(links: readonly MixLink[]) {
     total: links.length,
     ownPlaylist: links.filter((l) => l.status === "own-playlist").length,
     workQueue: links.filter((l) => l.status === "work-queue").length,
-    bucketOnly: links.filter((l) => l.status === "bucket-only").length,
-    unmatched: links.filter((l) => l.status === "unmatched").length,
+    /** Zonder de mixen waarvoor dat een keuze is: die staan in `byDesign`, zodat dit cijfer echte gaten telt. */
+    bucketOnly: links.filter((l) => l.status === "bucket-only" && !isBewustAlleenInEmmer(l)).length,
+    unmatched: links.filter((l) => l.status === "unmatched" && !isBewustAlleenInEmmer(l)).length,
+    /** Bewust geen eigen playlist (#185, bucketOnlyByDesign.ts). */
+    byDesign: links.filter(isBewustAlleenInEmmer).length,
     volumeMismatch: links.filter((l) => l.volumeMismatch).length,
     trackCountMismatch: links.filter((l) => l.trackCountDelta !== 0).length,
     bpmMismatch: links.filter((l) => l.bpmMismatch).length,
