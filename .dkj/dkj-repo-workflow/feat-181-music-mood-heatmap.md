@@ -31,7 +31,7 @@
 - [x] Tests for the counts, the shades, the link round trip and the register opening on a linked filter.
 - [x] Headless Chrome at 1280 x 800: the grid fits one screen, and cell 128BPM Green Light (f) shows 223, as does the register it opens.
 - [x] Text contrast on every shade computed for all twelve themes.
-- [ ] The owner's look at the heatmap on `/spotify/dashboard`.
+- [~] The owner's look at the heatmap on `/spotify/dashboard`. Not done as a separate look: DaveKJohn approved the branch through github-issues-sweep-reviews on 2026-12-31 without one.
 
 ### DEPLOY: feat/181-music-mood-heatmap
 
