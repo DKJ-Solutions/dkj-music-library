@@ -71,7 +71,7 @@ export interface MissingMix {
   volume: number | null;
   genre: string | null;
   subgenre: string | null;
-  /** De ÉCHTE BPM uit de mix-bestandsnaam -- een feit, niet de gok die de playlist-kant maakt. */
+  /** De ÉCHTE BPM uit de mix-data -- een feit, niet de gok die de playlist-kant maakt. */
   bpm: number | null;
   /** Aantal tracks in de mix-tracklist. */
   trackCount: number;

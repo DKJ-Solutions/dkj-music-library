@@ -74,7 +74,9 @@ function toPositiveInt(value: unknown): number | null {
   return typeof value === "number" && Number.isInteger(value) && value > 0 ? value : null;
 }
 
-// De échte BPM staat niet in een eigen veld maar in de audio-bestandsnaam (conventie
+// De échte BPM staat sinds 2026-07-26 in het veld `bpm` van de bron, en dat gaat voor (#179): de
+// bestandsnaam kan ernaast zitten. Mix 20220606 (light-cyan, Drum & Bass) heet "128BPM" en is 176.
+// Zonder dat veld komt de BPM uit de audio-bestandsnaam (conventie
 // "[Color]_[Power]_[f|m]_[Genre]_[BPM]BPM_[YYYYMMDD]_...", zie de README naast de mix-JSON's). De
 // legacy `permalink` draagt hetzelfde fragment en dient als terugval.
 //
@@ -91,6 +93,8 @@ const DNB_BPM = 176;
 const DNB_TOKEN = /(?:^|[^A-Za-z])dnb(?:[^A-Za-z]|$)/i;
 
 function toBpm(entry: RawMixEntry): number | null {
+  const declared = toPositiveInt(entry.bpm);
+  if (declared !== null) return declared;
   const bron = `${entry.audioSrc ?? ""} ${entry.permalink ?? ""}`;
   const hit = bron.match(/(\d{2,3})\s*BPM/i);
   if (hit) return Number(hit[1]);

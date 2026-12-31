@@ -42,6 +42,8 @@ export interface RawMixEntry {
    *  Een kaal getal, geen "Vol. N"; `0` in het sjabloon betekent: niet ingevuld. */
   volume_spotify?: number;
   date?: string;
+  /** De echte BPM als kaal getal, sinds 2026-07-26 in de bron; `0` betekent: niet ingevuld. */
+  bpm?: number;
   audioSrc?: string;
   permalink?: string;
   featured?: boolean;
@@ -100,7 +102,7 @@ export interface Mix {
   volumeSpotify: number | null;
   /** ISO-datum "YYYY-MM-DD" uit `date`, of null bij legacy-entries. */
   date: string | null;
-  /** De ECHTE BPM, uit de `audioSrc`/`permalink`-bestandsnaam (bv. "...128BPM..."). Waar dit
+  /** De ECHTE BPM: het veld `bpm`, en anders de `audioSrc`/`permalink`-bestandsnaam ("...128BPM..."). Waar dit
    *  gevuld is, is het een feit -- tegenover de gok van spotify/classifyBpm.ts. */
   bpm: number | null;
   /** `image_square` uit de JSON: het pad van de vierkante thumbnail onder `public/` van djcylow-react, of
