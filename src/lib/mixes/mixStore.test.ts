@@ -87,7 +87,7 @@ describe("normalizeMix", () => {
       gender: "m", // `frequency` "(m)" in de JSON
       volume: 6,
       date: "2026-06-15",
-      bpm: 128, // uit de audioSrc-bestandsnaam, niet uit een eigen veld
+      bpm: 128, // uit de audioSrc-bestandsnaam: deze entry heeft geen veld `bpm`
     });
     expect(mix.tracks).toEqual([
       "Anabel Englund & Kamino - Belong to Me",
@@ -126,6 +126,14 @@ describe("normalizeMix", () => {
     expect(mix.bpm).toBeNull();
     expect(mix.tracks).toEqual([]);
     expect(mix.topArtists).toEqual([]);
+  });
+
+  // Mix 20220606 (light-cyan): de bestandsnaam zegt 128BPM, het veld 176 -- het is een Drum & Bass-mix (#179).
+  it("neemt het veld bpm boven de bestandsnaam", () => {
+    const audioSrc = "https://x.r2.dev/cyan/Cyan_Light_f_EDM_128BPM_20220606_Audio_V1.mp3";
+    expect(normalizeMix({ ...FULL_ENTRY, audioSrc, bpm: 176 }, "light-cyan.json").bpm).toBe(176);
+    // 0 is de lege waarde uit het sjabloon: dan telt de bestandsnaam weer.
+    expect(normalizeMix({ ...FULL_ENTRY, audioSrc, bpm: 0 }, "light-cyan.json").bpm).toBe(128);
   });
 
   it("valt voor de BPM terug op de permalink als er geen audioSrc is", () => {

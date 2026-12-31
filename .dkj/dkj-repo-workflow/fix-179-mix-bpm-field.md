@@ -22,17 +22,24 @@
 
 ### CREATE
 
-- [ ] TODO: the first step of this branch
+- [x] `toBpm` takes the source's `bpm` field when it is a positive number, and derives it from the file name only without one.
 
 ### TEST
 
+- [x] Tests cover the field, the fallback for `0`, and the existing file-name cases.
+- [x] Compared over all 78 public mixes: only 20220606 changes, from 128 to 176.
+
 ### DEPLOY: fix/179-mix-bpm-field
 
-**Score:**
+A mix's BPM comes from the `bpm` field of the mix source; the file name is only the fallback. It corrects mix 20220606, a drum and bass mix whose file name says 128 (#179).
+
+**Score:** 2
 
 #### What makes this deploy extra special
 
-**Score:**
+The Cyan Light (f) drum and bass mix now shows 176 BPM instead of 128.
+
+**Score:** 2
 
 #### Pull Request
 
