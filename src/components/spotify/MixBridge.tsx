@@ -16,6 +16,10 @@ import {
   type MixLinkStatus,
   type MixMatchCandidate,
 } from "@/lib/mixes/matchMixes";
+import { isBewustAlleenInEmmer } from "@/lib/mixes/bucketOnlyByDesign";
+import { mixFileFinder, type MixFiles } from "@/lib/mixes/mixFiles";
+import { readLocalMusicConfig } from "@/lib/local/localMusicConfig";
+import { scanMusicFolder } from "@/lib/local/scanMusicFolder";
 import { MixTagFixButton } from "./MixTagFixButton";
 import { SpotifyIdSection } from "./SpotifyIdSection";
 import { pageTitle } from "@/lib/pages";
@@ -30,16 +34,32 @@ const STATUS_META: Record<MixLinkStatus, { label: string; hint: string }> = {
     hint: "De mix staat op Spotify nog in een Vol. X-lijst, terwijl hij volgens de mix-data al klaar en live is -- die playlist hoort een nummer te krijgen.",
   },
   "bucket-only": {
-    label: "Alleen in een emmer",
+    label: "Alleen in een Spotify-emmer",
     hint: "De tracks staan wél op Spotify, maar alleen in een grote verzamellijst -- er is geen eigen mix-playlist.",
   },
   unmatched: {
-    label: "Niet gevonden",
+    label: "Niet gevonden op Spotify",
     hint: "Geen playlist bevat deze tracklijst.",
   },
 };
 
 const STATUS_ORDER: MixLinkStatus[] = ["own-playlist", "work-queue", "bucket-only", "unmatched"];
+
+/** De groep onder de statussen: geen eigen playlist, en dat is een keuze (#185). */
+const BY_DESIGN_META = {
+  label: "Bewust alleen in een Spotify-emmer",
+  hint: "De oudere mixen in blauw, paars, Red Full en Cyan Full krijgen geen eigen playlist: op Spotify blijven hun tracks in de kleur-emmers. Of de mp3's op je pc staan, zie je in de kolom ernaast. Ze tellen dus niet mee als gat.",
+};
+
+/** De mp3-kant: per mix wat er in de muziekmap staat, of waarom dat niet te zeggen is. */
+function readMixFiles(): { find: (link: MixLink) => MixFiles } | { note: string } {
+  const { musicFolder } = readLocalMusicConfig();
+  if (!musicFolder) return { note: "Nog geen pc-map gekoppeld." };
+  const scan = scanMusicFolder(musicFolder);
+  if ("error" in scan) return { note: scan.error };
+  const find = mixFileFinder(scan.files);
+  return { find: (link) => find(link.mix) };
+}
 
 function pct(value: number): string {
   return `${Math.round(value * 100)}%`;
@@ -51,6 +71,10 @@ export function MixBridge() {
   const snapshot = readSnapshot();
   const { syncedAt, mixCount, links, unmirroredPlaylists, workBenchCount } = getMixLinks(snapshot);
   const summary = summarizeLinks(links);
+  const byDesign = links.filter(isBewustAlleenInEmmer);
+  const local = readMixFiles();
+  const filesByLink = "find" in local ? new Map(links.map((link) => [link, local.find(link)])) : null;
+  const completeOnPc = filesByLink ? [...filesByLink.values()].filter((f) => f.missing.length === 0).length : null;
   const spotifyIdPlan = getSpotifyIdPlan(snapshot);
 
   return (
@@ -69,8 +93,8 @@ export function MixBridge() {
             <code>Vol. X</code>
           </strong>{" "}
           is een werkbak met verzamelde tracks voor een mix die nog niet gemaakt is. De controle loopt
-          daarom twee kanten op -- elke mix hoort een genummerde playlist te hebben, én elke genummerde
-          playlist hoort een mix te hebben.
+          daarom twee kanten op -- elke mix hoort een genummerde playlist te hebben, behalve de oudere
+          mixen die bewust alleen in een Spotify-emmer staan, én elke genummerde playlist hoort een mix te hebben.
         </p>
       </header>
 
@@ -106,11 +130,19 @@ export function MixBridge() {
               </div>
               <div className="stat">
                 <b>{summary.bucketOnly}</b>
-                <span>alleen in een emmer</span>
+                <span>alleen in een Spotify-emmer</span>
               </div>
               <div className="stat">
                 <b>{summary.unmatched}</b>
-                <span>niet gevonden</span>
+                <span>niet op Spotify gevonden</span>
+              </div>
+              <div className="stat">
+                <b>{summary.byDesign}</b>
+                <span>bewust in een Spotify-emmer</span>
+              </div>
+              <div className="stat">
+                <b>{completeOnPc ?? "—"}</b>
+                <span>alle mp3&apos;s op de pc</span>
               </div>
               <div className="stat">
                 <b>{summary.volumeMismatch}</b>
@@ -186,11 +218,14 @@ export function MixBridge() {
               van zaken. Wie de pagina opent om iets te dóén, hoeft dan niet langs ~80 rijen te scrollen. */}
           <SpotifyIdSection plan={spotifyIdPlan} />
 
+          {"note" in local && <p className="empty-note">De kolom Mp3 op pc is leeg: {local.note}</p>}
+
           {STATUS_ORDER.map((status) => {
-            const group = links.filter((l) => l.status === status);
+            const group = links.filter((l) => l.status === status && !isBewustAlleenInEmmer(l));
             if (group.length === 0) return null;
-            return <MixStatusGroup key={status} status={status} links={group} />;
+            return <MixStatusGroup key={status} meta={STATUS_META[status]} links={group} files={filesByLink} />;
           })}
+          {byDesign.length > 0 && <MixStatusGroup meta={BY_DESIGN_META} links={byDesign} files={filesByLink} />}
 
           <UnmirroredPlaylists playlists={unmirroredPlaylists} />
         </>
@@ -230,8 +265,15 @@ function UnmirroredPlaylists({ playlists }: { playlists: MixMatchCandidate[] }) 
   );
 }
 
-function MixStatusGroup({ status, links }: { status: MixLinkStatus; links: MixLink[] }) {
-  const meta = STATUS_META[status];
+function MixStatusGroup({
+  meta,
+  links,
+  files,
+}: {
+  meta: { label: string; hint: string };
+  links: MixLink[];
+  files: ReadonlyMap<MixLink, MixFiles> | null;
+}) {
   return (
     <section className="layer">
       <div className="band">
@@ -246,18 +288,28 @@ function MixStatusGroup({ status, links }: { status: MixLinkStatus; links: MixLi
         <span>Genre</span>
         <span>BPM</span>
         <span>Tr.</span>
-        <span>Spotify-playlist</span>
+        <span>Op Spotify</span>
         <span>Match</span>
+        <span>Mp3 op pc</span>
       </div>
 
       {links.map((link) => (
-        <MixLinkRow key={`${link.mix.file}-${link.mix.id}`} link={link} />
+        <MixLinkRow key={`${link.mix.file}-${link.mix.id}`} link={link} files={files?.get(link) ?? null} />
       ))}
     </section>
   );
 }
 
-function MixLinkRow({ link }: { link: MixLink }) {
+/** Wat er bij de mp3-telling hoort: welke tracks ontbreken, en hoeveel er op een gelijkende naam gevonden zijn. */
+function filesTitle(files: MixFiles): string {
+  const lines = [
+    files.missing.length === 0 ? "Alle tracks staan op je pc" : `Niet op je pc:\n${files.missing.join("\n")}`,
+  ];
+  if (files.similar > 0) lines.push(`${files.similar} gevonden op een gelijkende naam`);
+  return lines.join("\n");
+}
+
+function MixLinkRow({ link, files }: { link: MixLink; files: MixFiles | null }) {
   const { mix, playlist } = link;
   const dims = [mix.color ?? "—", mix.density ?? "—", mix.gender ? `(${mix.gender})` : "—"].join(" · ");
 
@@ -366,6 +418,15 @@ function MixLinkRow({ link }: { link: MixLink }) {
           </span>
         )}
         {pct(link.containment)}
+      </span>
+
+      {/* De tweede locatie, los van Spotify: hoeveel tracks een bestand in de muziekmap hebben. */}
+      <span
+        className="mix-files"
+        data-complete={files ? files.missing.length === 0 : undefined}
+        title={files ? filesTitle(files) : undefined}
+      >
+        {files ? `${files.found}/${files.total}` : <span className="muted-cell">—</span>}
       </span>
     </div>
   );

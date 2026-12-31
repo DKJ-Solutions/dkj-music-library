@@ -66,3 +66,13 @@ describe("scanMusicFolder", () => {
     expect("error" in result && result.error).toMatch(/geen map/);
   });
 });
+
+describe("scanMusicFolder op een hele schijf", () => {
+  it("slaat de prullenbak en de systeemmap van Windows over", () => {
+    touch("$RECYCLE.BIN/weg.mp3");
+    touch("System Volume Information/x.mp3");
+    touch("Map/blijft.mp3");
+    const result = scanMusicFolder(tempDir);
+    expect("files" in result && result.files.map((f) => f.relativePath)).toEqual(["Map/blijft.mp3"]);
+  });
+});

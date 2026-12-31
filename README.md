@@ -73,7 +73,10 @@ downloadlijst. Welke map dat is (in de praktijk de werkschijf met de rekordbox-b
 per machine en staat daarom niet in git. Kopieer `local-music.example.json` naar
 `data/local/local-music.json` en zet in `musicFolder` het pad naar de map.
 
-De map wordt recursief gelezen (`.mp3`, `.wav`, `.aiff`, `.flac`, `.m4a`), nooit gewijzigd. Een bestand
+De kolom **Mp3 op pc** op `/compare/playlists-mixes` telt met dezelfde map per mix hoeveel tracks een bestand hebben.
+
+De map wordt recursief gelezen (`.mp3`, `.wav`, `.aiff`, `.flac`, `.m4a`), nooit gewijzigd. Een hele schijf
+(`E:\\`) mag ook: de prullenbak en `System Volume Information` tellen niet mee. Een bestand
 koppelt aan een track als zijn naam zonder extensie gelijk is aan `dkj_file`; hoofdletters en witruimte
 tellen niet mee (zie `src/lib/local/compareLocal.ts`). Zonder bestand meldt de pagina dat er nog geen
 map gekoppeld is.

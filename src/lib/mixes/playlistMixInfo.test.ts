@@ -80,13 +80,13 @@ describe("buildPlaylistMixIndex -- de opzoektabel", () => {
   it("laat een emmer en een niet-teruggevonden mix uit de tabel, maar meldt ze als ontbrekend", () => {
     const index = buildPlaylistMixIndex([
       makeLink({ mix: makeMix({ id: "20260101" }), status: "bucket-only" }),
-      makeLink({ mix: makeMix({ id: "20240408" }), status: "unmatched", playlist: null }),
+      makeLink({ mix: makeMix({ id: "20240409" }), status: "unmatched", playlist: null }),
     ]);
 
     expect(index.byPlaylistId).toEqual({});
     expect(index.missingMixes.map((m) => [m.mixId, m.reason])).toEqual([
       ["20260101", "bucket-only"],
-      ["20240408", "unmatched"],
+      ["20240409", "unmatched"],
     ]);
     // De emmer waarin de tracks zijn teruggevonden hoort erbij; bij "unmatched" is er niets te noemen.
     expect(index.missingMixes[0].bucketName).toBe("House Mix 🔴 Red Light (m) 🔴 Vol. 6");
@@ -109,11 +109,11 @@ describe("buildPlaylistMixIndex -- de opzoektabel", () => {
 
   it("sorteert de ontbrekende mixen op nieuwste ID", () => {
     const index = buildPlaylistMixIndex([
-      makeLink({ mix: makeMix({ id: "20240408" }), status: "bucket-only" }),
+      makeLink({ mix: makeMix({ id: "20240409" }), status: "bucket-only" }),
       makeLink({ mix: makeMix({ id: "20260615" }), status: "bucket-only" }),
       makeLink({ mix: makeMix({ id: "20250101" }), status: "bucket-only" }),
     ]);
-    expect(index.missingMixes.map((m) => m.mixId)).toEqual(["20260615", "20250101", "20240408"]);
+    expect(index.missingMixes.map((m) => m.mixId)).toEqual(["20260615", "20250101", "20240409"]);
   });
 });
 
@@ -122,9 +122,9 @@ describe("buildPlaylistMixIndex -- de opzoektabel", () => {
 // dan de rij hield hing af van de volgorde in de bron -- en kwam B eerst, dan toonde de tabel B's ID
 // zonder merkteken, waarna het `#`-knopje aanbood om A's correcte tag te overschrijven.
 describe("buildPlaylistMixIndex -- twee mixen op dezelfde playlist", () => {
-  const geclaimd = makePlaylist({ declaredMixId: "20240408" });
+  const geclaimd = makePlaylist({ declaredMixId: "20240409" });
   const opSleutel = makeLink({
-    mix: makeMix({ id: "20240408", title: "Mix A" }),
+    mix: makeMix({ id: "20240409", title: "Mix A" }),
     playlist: geclaimd,
     matchedBy: "declared-id",
   });
@@ -137,12 +137,12 @@ describe("buildPlaylistMixIndex -- twee mixen op dezelfde playlist", () => {
 
   it("laat de harde sleutel winnen, ook als de tracklist-koppeling eerst komt", () => {
     const index = buildPlaylistMixIndex([opTracklist, opSleutel]);
-    expect(index.byPlaylistId["pl1"]).toMatchObject({ mixId: "20240408", matchedBy: "declared-id" });
+    expect(index.byPlaylistId["pl1"]).toMatchObject({ mixId: "20240409", matchedBy: "declared-id" });
   });
 
   it("en ook in de andere volgorde -- de uitkomst hangt niet aan de bronordening", () => {
     const index = buildPlaylistMixIndex([opSleutel, opTracklist]);
-    expect(index.byPlaylistId["pl1"]).toMatchObject({ mixId: "20240408", matchedBy: "declared-id" });
+    expect(index.byPlaylistId["pl1"]).toMatchObject({ mixId: "20240409", matchedBy: "declared-id" });
   });
 
   it("meldt de verliezende mix als ontbrekend, met wie de playlist claimt", () => {
@@ -153,13 +153,13 @@ describe("buildPlaylistMixIndex -- twee mixen op dezelfde playlist", () => {
     expect(index.missingMixes[0]).toMatchObject({
       mixId: "20260615",
       reason: "claimed-by-other-mix",
-      claimedBy: { mixId: "20240408", playlistName: "House Mix 🔴 Red Light (m) 🔴 Vol. 6" },
+      claimedBy: { mixId: "20240409", playlistName: "House Mix 🔴 Red Light (m) 🔴 Vol. 6" },
     });
   });
 
   it("houdt zonder harde sleutel de eerste koppeling -- voorspelbaar, ook al is het een fout in de data", () => {
     const eerste = makeLink({ mix: makeMix({ id: "20260615" }) });
-    const tweede = makeLink({ mix: makeMix({ id: "20240408" }) });
+    const tweede = makeLink({ mix: makeMix({ id: "20240409" }) });
     expect(buildPlaylistMixIndex([eerste, tweede]).byPlaylistId["pl1"].mixId).toBe("20260615");
   });
 

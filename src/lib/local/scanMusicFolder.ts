@@ -21,6 +21,10 @@ export function isAudioFile(fileName: string): boolean {
   return (AUDIO_EXTENSIONS as readonly string[]).includes(path.extname(fileName).toLowerCase());
 }
 
+/** De systeemmappen van Windows in de root van een schijf. Staat de muziekmap op een hele schijf, dan telde de
+ *  prullenbak anders mee: weggegooide bestanden zouden als aanwezig gelden (#185). */
+const SKIPPED_FOLDERS: ReadonlySet<string> = new Set(["$recycle.bin", "system volume information"]);
+
 export function scanMusicFolder(folder: string): ScanResult {
   let stat: fs.Stats;
   try {
@@ -42,8 +46,9 @@ export function scanMusicFolder(folder: string): ScanResult {
     }
     for (const entry of entries) {
       const full = path.join(dir, entry.name);
-      if (entry.isDirectory()) pending.push(full);
-      else if (entry.isFile() && isAudioFile(entry.name)) {
+      if (entry.isDirectory()) {
+        if (!SKIPPED_FOLDERS.has(entry.name.toLowerCase())) pending.push(full);
+      } else if (entry.isFile() && isAudioFile(entry.name)) {
         files.push({
           name: path.basename(entry.name, path.extname(entry.name)),
           relativePath: path.relative(folder, full).split(path.sep).join("/"),
