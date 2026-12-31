@@ -27,7 +27,7 @@ Decision on #185 (December 31, 2026): 28 older mixes stay in the colour buckets 
 
 - [x] `src/lib/mixes/bucketOnlyByDesign.ts`: the 28 mix IDs. A list and not a rule on colour, so a new purple mix without a playlist still shows up as a gap.
 - [x] The bridge shows them in their own group and counter; the playlist manager leaves them out of its gap list and of the total it compares against.
-- [ ] On Spotify: rename the two stray playlists, fill `5Tqvfg7RqWvLqLMi4btny1` for 20230121, create the playlist for 20260726. NOT DONE: the write was refused by the session's permission check. The track IDs are below.
+- [x] On Spotify, on the owner's yes (2026-12-31): the two stray playlists renamed without `Vol. 1`, `5Tqvfg7RqWvLqLMi4btny1` filled for 20230121 (21 tracks), and `5M5N4zJms1bMsLanqDWGOH` created for 20260726 (29 tracks, public like its siblings). Read back: names, counts and track order match.
 - [ ] The owner's look at the bridge page.
 
 #### Track IDs, in mix order
