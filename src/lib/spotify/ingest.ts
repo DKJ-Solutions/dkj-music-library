@@ -129,6 +129,20 @@ function mapPlaylistItem(raw: RawPlaylistItem): PlaylistItem {
   };
 }
 
+const NAMED_ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
+
+/** Spotify levert een playlistbeschrijving HTML-escaped ("Drum &amp; Bass", "&#x27;"), maar neemt hem als
+ *  gewone tekst aan. Ongewijzigd bewaard zou een beschrijving met een & nooit gelijk zijn aan wat de app
+ *  schrijft, en zou vrije tekst erachter met entiteiten en al worden teruggeschreven (#193). Namen komen
+ *  wel als gewone tekst binnen. Elke entiteit wordt één keer vertaald: "&amp;lt;" wordt "&lt;". */
+function unescapeHtml(text: string): string {
+  return text.replace(/&(?:#x([\da-f]{1,6})|#(\d{1,7})|(amp|lt|gt|quot|apos));/gi, (entity, hex, dec, name) => {
+    if (name) return NAMED_ENTITIES[name.toLowerCase()];
+    const code = hex ? parseInt(hex, 16) : Number(dec);
+    return code <= 0x10ffff ? String.fromCodePoint(code) : entity;
+  });
+}
+
 function mapPlaylistMeta(raw: RawSimplifiedPlaylist): Omit<Playlist, "tracks" | "folderPath" | "tags"> {
   return {
     id: raw.id,
@@ -139,7 +153,7 @@ function mapPlaylistMeta(raw: RawSimplifiedPlaylist): Omit<Playlist, "tracks" | 
     snapshotId: raw.snapshot_id,
     owner: { id: raw.owner?.id ?? "", displayName: raw.owner?.display_name ?? null },
     images: raw.images ?? [],
-    description: raw.description ?? null,
+    description: raw.description ? unescapeHtml(raw.description) : (raw.description ?? null),
     trackCount: raw.items?.total ?? 0,
   };
 }

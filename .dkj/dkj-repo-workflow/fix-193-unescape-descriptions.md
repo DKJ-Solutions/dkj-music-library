@@ -22,17 +22,24 @@
 
 ### CREATE
 
-- [ ] TODO: the first step of this branch
+- [x] `ingest.ts` unescapes a playlist description when it maps Spotify's response, the one place a description enters the app.
 
 ### TEST
 
+- [x] A test covers named, decimal and hexadecimal entities, single decoding, and an invalid code point.
+- [x] Surveyed the snapshot: 19 `&amp;` and 1 `&#x27;` in descriptions, none in playlist names.
+
 ### DEPLOY: fix/193-unescape-descriptions
 
-**Score:**
+A playlist description from Spotify is stored as plain text. Spotify sends it HTML-escaped, so a description with an ampersand never counted as in sync with the mix, also right after it was written. The stored descriptions are corrected by the next Spotify sync (#193).
+
+**Score:** 2
 
 #### What makes this deploy extra special
 
-**Score:**
+After the next sync, the drum and bass playlists no longer show as outdated for their ampersand alone; that was the only reason for 7 of them.
+
+**Score:** 3
 
 #### Pull Request
 
