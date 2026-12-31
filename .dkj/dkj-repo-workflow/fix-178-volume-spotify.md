@@ -22,17 +22,25 @@
 
 ### CREATE
 
-- [ ] TODO: the first step of this branch
+- [x] `normalizeMix` reads `volume_spotify` as `volumeSpotify`; the template value `0` counts as absent.
+- [x] `spotifyVolumeOf` in `matchMixes.ts` is the number a playlist is compared against, falling back to `volume`; the bridge row prints the same number.
 
 ### TEST
 
+- [x] Tests pin mix 20240803 (site 10, Spotify 9) and the absent and `0` cases.
+- [x] Typecheck, lint and the full suite pass.
+
 ### DEPLOY: fix/178-volume-spotify
 
-**Score:**
+The mix bridge compares a playlist's `Vol.` number with `volume_spotify` from the mix source instead of the website's `volume`. The two number series differ by design on 30 of the 77 mixes, and each linked one was reported as a deviation. Without `volume_spotify` the website number is still used (#178).
+
+**Score:** 3
 
 #### What makes this deploy extra special
 
-**Score:**
+The "Vol. wijkt af" count on the mix bridge now lists only playlists whose number is really wrong.
+
+**Score:** 3
 
 #### Pull Request
 

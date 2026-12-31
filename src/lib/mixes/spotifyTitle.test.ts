@@ -20,6 +20,7 @@ function makeMix(over: Partial<Mix> = {}): Mix {
     density: "Full",
     gender: "m",
     volume: 1,
+    volumeSpotify: null,
     date: "2026-03-03",
     bpm: 128,
     imageSquare: null,

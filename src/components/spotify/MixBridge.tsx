@@ -10,6 +10,7 @@ import { getMixLinks } from "@/lib/mixes/mixLinks";
 import { getSpotifyIdPlan } from "@/lib/mixes/spotifyIdSync";
 import { readSnapshot } from "@/lib/spotify/snapshotStore";
 import {
+  spotifyVolumeOf,
   summarizeLinks,
   type MixLink,
   type MixLinkStatus,
@@ -309,8 +310,8 @@ function MixLinkRow({ link }: { link: MixLink }) {
           <>
             {playlist.name}
             {link.volumeMismatch && (
-              <em title={`De JSON zegt Vol. ${mix.volume}, de playlist Vol. ${playlist.volume}`}>
-                Vol. {String(playlist.volume)} ≠ {mix.volume}
+              <em title={`De JSON zegt Vol. ${spotifyVolumeOf(mix)}, de playlist Vol. ${playlist.volume}`}>
+                Vol. {String(playlist.volume)} ≠ {spotifyVolumeOf(mix)}
               </em>
             )}
             {/* De beschrijving noemt een ándere mix dan waar de tracks naar wijzen. Wélke van de twee

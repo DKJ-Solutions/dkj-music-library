@@ -45,6 +45,7 @@ function makeMix(overrides: Partial<Mix> = {}): Mix {
     density: "Light",
     gender: "m",
     volume: 1,
+    volumeSpotify: null,
     date: "2026-06-15",
     bpm: 128,
     imageSquare: null,
@@ -116,6 +117,15 @@ describe("linkMixes -- de eigen mix-playlist", () => {
   it("meldt geen volume-afwijking als beide bronnen hetzelfde nummer dragen", () => {
     const [link] = linkMixes([makeMix({ volume: 6 })], [makeCandidate()]);
     expect(link.volumeMismatch).toBe(false);
+  });
+
+  // Mix 20240803 (light-purple): Vol. 10 op de website, Vol. 9 op Spotify -- een verschil met opzet (#178).
+  it("vergelijkt met volume_spotify, niet met het nummer van de website", () => {
+    const mix = makeMix({ id: "20240803", volume: 10, volumeSpotify: 9 });
+
+    expect(linkMixes([mix], [makeCandidate({ volume: 9 })])[0].volumeMismatch).toBe(false);
+    // Het websitenummer op de playlist is dan juist wél een afwijking.
+    expect(linkMixes([mix], [makeCandidate({ volume: 10 })])[0].volumeMismatch).toBe(true);
   });
 
   it("meldt geen volume-afwijking tegen een werkbak -- daar is geen nummer om mee te botsen", () => {

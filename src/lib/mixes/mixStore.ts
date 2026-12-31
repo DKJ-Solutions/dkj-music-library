@@ -68,6 +68,12 @@ function toVolume(value: string | undefined): number | null {
   return hit ? Number(hit[1]) : null;
 }
 
+/** Een positief geheel getal uit de bron, of null. Het sjabloon in de veldspec zet getalvelden op `0`:
+ *  dat betekent "niet ingevuld" en mag dus nooit als waarde doorgaan. */
+function toPositiveInt(value: unknown): number | null {
+  return typeof value === "number" && Number.isInteger(value) && value > 0 ? value : null;
+}
+
 // De échte BPM staat niet in een eigen veld maar in de audio-bestandsnaam (conventie
 // "[Color]_[Power]_[f|m]_[Genre]_[BPM]BPM_[YYYYMMDD]_...", zie de README naast de mix-JSON's). De
 // legacy `permalink` draagt hetzelfde fragment en dient als terugval.
@@ -115,6 +121,7 @@ export function normalizeMix(entry: RawMixEntry, file: string): Mix {
     density: toDensity(entry.power),
     gender: toGender(entry.frequency),
     volume: toVolume(entry.volume),
+    volumeSpotify: toPositiveInt(entry.volume_spotify),
     date: entry.date?.trim() || null,
     bpm: toBpm(entry),
     imageSquare: entry.image_square?.trim() || null,
