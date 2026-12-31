@@ -2,7 +2,31 @@
 
 ## [Unreleased]
 
-**37 / 52 minor entries** <!-- pending-tally -->
+**37 / 53 minor entries** <!-- pending-tally -->
+
+### DEPLOY: fix/session-check-drift · 20261231-131523Z
+
+The session start reports no errors any more. Specialist 04-34 (Iris) is in the roster and has a lens,
+and the roster file is now `dkj-specialists.md`. The triage labels match the shared set, with
+`awaiting-session-dev` added. All CI runners use the shared scripts of v8.23.0 instead of v7.0.0: the fold
+retries when the trunk moves during a run, and merge-on-green records a refused pull request so that the
+next one gets its turn.
+
+**Score:** 2
+
+#### What makes this deploy extra special
+
+Nothing changes for somebody using the app; this is repo tooling only.
+
+**Score:** N/A
+
+#### Pull Request
+
+Repair the session-check drift: roster, triage labels and CI runners
+
+[PR #187](https://github.com/DKJ-Solutions/dkj-music-library/pull/187)
+
+---
 
 ### DEPLOY: fix/182-old-seam-leftovers · 20261130-232025Z
 
