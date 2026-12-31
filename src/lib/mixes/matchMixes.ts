@@ -6,7 +6,8 @@
 // structureel uiteen: de JSON nummert per genre-familie opnieuw binnen dezelfde kleur+power+frequency
 // (light-red.json: House 1, 2, 1 · Techno 1, 2, 3 · D&B 1), terwijl Spotify per mix-familie doorlopend
 // nummert. Bewezen voorbeeld: JSON "Red Light (m) Vol. 1" (House, id 20260615) is op Spotify
-// "House Mix 🔴 Red Light (m) 🔴 Vol. 6". Wat wél betrouwbaar is: de tracks zelf -- 76 van de 77
+// "House Mix 🔴 Red Light (m) 🔴 Vol. 6". (Sinds 2026-07-26 draagt de JSON ook het Spotify-nummer,
+// `volume_spotify`; daar wordt het Vol.-nummer mee vergeleken, zie spotifyVolumeOf.) Wat wél betrouwbaar is: de tracks zelf -- 76 van de 77
 // publieke mixen zijn zo teruggevonden.
 //
 // TWEE SIGNALEN, want containment alleen is niet genoeg. Een grote kleur-emmer als
@@ -70,7 +71,7 @@ export interface MixLink {
   containment: number;
   /** min/max van de twee trackaantallen (0-1) -- laag = de playlist is veel groter dan de mix. */
   sizeRatio: number;
-  /** Alleen bij "own-playlist": wijkt het Vol.-nummer af tussen de twee bronnen? */
+  /** Alleen bij "own-playlist": wijkt het Vol.-nummer van de playlist af van spotifyVolumeOf(mix)? */
   volumeMismatch: boolean;
   /** Alleen bij "own-playlist": playlist-trackcount minus mix-trackcount (0 = gelijk). */
   trackCountDelta: number;
@@ -158,6 +159,13 @@ export function containment(needle: ReadonlySet<string>, haystack: ReadonlySet<s
   let hits = 0;
   for (const word of needle) if (haystack.has(word)) hits++;
   return hits / needle.size;
+}
+
+/** Het Vol.-nummer dat de playlist van deze mix hoort te dragen. Dat is `volume_spotify`: het nummer op
+ *  de website loopt per genre-familie en wijkt daar met opzet van af. Alleen waar de bron geen
+ *  Spotify-nummer levert, is het websitenummer de beste maat die er is. */
+export function spotifyVolumeOf(mix: Mix): number | null {
+  return mix.volumeSpotify ?? mix.volume;
 }
 
 function unmatched(
@@ -315,6 +323,7 @@ function describeLink(
   knownMixIds: ReadonlySet<string>,
   matchedBy: "declared-id" | "tracklist" = "tracklist"
 ): MixLink {
+  const expectedVolume = spotifyVolumeOf(mix);
   const isLinked = status === "own-playlist" || status === "work-queue";
   return {
     mix,
@@ -328,9 +337,9 @@ function describeLink(
     // playlist geen nummer heeft, ís de "work-queue"-status al).
     volumeMismatch:
       isLinked &&
-      mix.volume !== null &&
+      expectedVolume !== null &&
       typeof best.candidate.volume === "number" &&
-      mix.volume !== best.candidate.volume,
+      expectedVolume !== best.candidate.volume,
     trackCountDelta: isLinked ? best.candidate.trackCount - mix.tracks.length : 0,
     bpmMismatch:
       isLinked &&

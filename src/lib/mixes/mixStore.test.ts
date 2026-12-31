@@ -96,6 +96,13 @@ describe("normalizeMix", () => {
     expect(mix.topArtists).toEqual(["Tiësto", "MEDUZA"]);
   });
 
+  it("neemt volume_spotify over naast volume, en leest een lege waarde (0) als null", () => {
+    const mix = normalizeMix({ ...FULL_ENTRY, volume: "Vol. 10", volume_spotify: 9 }, "light-purple.json");
+    expect(mix).toMatchObject({ volume: 10, volumeSpotify: 9 });
+    expect(normalizeMix({ ...FULL_ENTRY, volume_spotify: 0 }, "x.json").volumeSpotify).toBeNull();
+    expect(normalizeMix(FULL_ENTRY, "x.json").volumeSpotify).toBeNull();
+  });
+
   it("neemt image_square over, en maakt een lege waarde null", () => {
     const square = "/images/light/red/square/image_light_red_square_20260615.webp";
     expect(normalizeMix({ ...FULL_ENTRY, image_square: square }, "light-red.json").imageSquare).toBe(square);

@@ -38,6 +38,9 @@ export interface RawMixEntry {
   power?: string;
   frequency?: string;
   volume?: string;
+  /** Het doorlopende Vol.-nummer op Spotify (per kleur+power+frequency+BPM), sinds 2026-07-26 in de bron.
+   *  Een kaal getal, geen "Vol. N"; `0` in het sjabloon betekent: niet ingevuld. */
+  volume_spotify?: number;
   date?: string;
   audioSrc?: string;
   permalink?: string;
@@ -89,8 +92,12 @@ export interface Mix {
   /** `frequency` "(f)"/"(m)" in de JSON; hier de kale letter, zoals de playlist-parser het levert. */
   gender: "f" | "m" | null;
   /** Het nummer uit "Vol. N", of null. Let op: deze nummering loopt NIET gelijk met die op
-   *  Spotify (de JSON nummert per genre-familie, Spotify doorlopend) -- zie het dossier. */
+   *  Spotify (de JSON nummert per genre-familie, Spotify doorlopend) -- zie het dossier. Voor een
+   *  vergelijking met een playlist geldt `volumeSpotify` (spotifyVolumeOf in matchMixes.ts). */
   volume: number | null;
+  /** Het nummer dat de playlist op Spotify hoort te dragen (`volume_spotify`), of null als de bron er
+   *  geen levert. */
+  volumeSpotify: number | null;
   /** ISO-datum "YYYY-MM-DD" uit `date`, of null bij legacy-entries. */
   date: string | null;
   /** De ECHTE BPM, uit de `audioSrc`/`permalink`-bestandsnaam (bv. "...128BPM..."). Waar dit

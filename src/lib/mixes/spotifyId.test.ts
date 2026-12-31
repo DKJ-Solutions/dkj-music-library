@@ -24,6 +24,7 @@ function makeMix(overrides: Partial<Mix> = {}): Mix {
     density: "Light",
     gender: "f",
     volume: 5,
+    volumeSpotify: null,
     date: "2025-11-08",
     bpm: 128,
     imageSquare: null,
