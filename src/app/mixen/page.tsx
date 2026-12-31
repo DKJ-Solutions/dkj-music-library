@@ -1,7 +1,7 @@
 // De mixen-hub op /mixen: één grid met een card-link per pagina eronder, zelfde vorm als de Spotify-hub op
 // /spotify. De Published-card drilt door naar /mixen/published, waar een card per mix staat die op
 // djcylow.com gepubliceerd is; de Planned-card naar /mixen/planned, voor de mixen die nog moeten komen. De
-// Preparation-card (/mixen/preparation, de Spotify-werkbakken op "Vol. X") staat sinds 31 oktober 2026 op
+// Preparation-card (/mixen/preparation, de kleurlijsten per BPM) staat sinds 31 oktober 2026 op
 // /spotify, onder Playlists (components/spotify/playlistCards.ts).
 import { PageCardGrid, type PageCard } from "@/components/PageCardGrid";
 import { readMixes } from "@/lib/mixes/mixStore";

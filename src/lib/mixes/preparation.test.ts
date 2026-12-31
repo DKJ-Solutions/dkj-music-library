@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 import type { Playlist } from "@/lib/spotify/types";
-import { isPreparationPlaylist, preparationHref, preparationTitlesOf, preparationPlaylists } from "./preparation";
+import {
+  isPreparationPlaylist,
+  preparationHref,
+  preparationMoveTargets,
+  preparationPlaylists,
+  preparationTitlesOf,
+} from "./preparation";
 
 function playlist(id: string, name: string, trackCount = 0): Playlist {
   return {
@@ -19,45 +25,70 @@ function playlist(id: string, name: string, trackCount = 0): Playlist {
 }
 
 describe("isPreparationPlaylist", () => {
-  it("herkent een naam die op Vol. X eindigt, in elke schrijfwijze", () => {
-    expect(isPreparationPlaylist("House Mix 🟢 Green Light (f) 🟢 Vol. X")).toBe(true);
-    expect(isPreparationPlaylist("Drum & Bass Mix 🟢 Green Light (f) 🟢 Vol.  X")).toBe(true);
-    expect(isPreparationPlaylist("Drum & Bass Mix 🟠 Orange Full (f) 🟠 Vol X")).toBe(true);
-    expect(isPreparationPlaylist("Drum & Bass Mix 🟡 Yellow Full (m) 🟡 Vol. x")).toBe(true);
+  it("herkent een kleurlijst, in elke schrijfwijze die op Spotify staat", () => {
+    expect(isPreparationPlaylist("Green Light (f) 🟢 EDM 128BPM")).toBe(true);
+    expect(isPreparationPlaylist("Red Full (m) 🔴 176BPM EDM")).toBe(true);
+    expect(isPreparationPlaylist("Yellow  Full (f) 🟡 112BPM EDM")).toBe(true);
+    expect(isPreparationPlaylist("Magenta Full (f) ♦️128BPM EDM")).toBe(true);
   });
 
-  it("laat een genummerde mix en een andere X liggen", () => {
-    expect(isPreparationPlaylist("House Mix 🔴 Red Light (m) 🔴 Vol. 6")).toBe(false);
-    expect(isPreparationPlaylist("Top 100 REMIX")).toBe(false);
+  // De schrijfroutes hangen aan deze test: wat hier doorheen komt, kan de app op Spotify wijzigen.
+  it.each([
+    "EDM 128BPM 🟢 Green Light (f) 🟢 Vol. 3",
+    "EDM 128BPM 🟢 Green Light (f) 🟢 DKJ's Heavy Rotation",
+    "Maduk | Green Light (f) | 176BPM EDM",
+    "Green Light (f) 🟢 Top 100",
+    "Green Light (f) 🟢 ALT",
+    "Green Light 🟢 EDM 128BPM",
+    "House Mix 🟢 Green Light (f) 🟢 Vol. X",
+  ])("laat %s liggen", (name) => {
+    expect(isPreparationPlaylist(name)).toBe(false);
   });
 });
 
 describe("preparationPlaylists", () => {
   it("zet de werkbak met de meeste tracks vooraan", () => {
     const ids = preparationPlaylists([
-      playlist("1", "House Mix 🧊 Cyan Light (f) 🧊 Vol. X", 3),
-      playlist("2", "Drum & Bass ♦️ Magenta Full (m) ♦️ Vol. X", 68),
-      playlist("3", "House Mix 🟡 Yellow Light (m) 🟡 Vol. X", 67),
+      playlist("1", "Cyan Light (f) 🧊 EDM 128BPM", 3),
+      playlist("2", "Magenta Full (m) ♦️ 176BPM EDM", 68),
+      playlist("3", "Yellow Light (m) 🟡 128BPM EDM", 67),
     ]).map((p) => p.playlist.id);
     expect(ids).toEqual(["2", "3", "1"]);
   });
 
-  it("zet bij een gelijk aantal House Mix vóór Drum & Bass, en daarbinnen de kleuren in de volgorde van Planned", () => {
-    const names = preparationPlaylists([
-      playlist("1", "Drum & Bass Mix 🧊 Cyan Light (f) 🧊 Vol. X"),
-      playlist("2", "House Mix 🟢 Green Light (f) 🟢 Vol. X"),
-      playlist("3", "House Mix 🧊 Cyan Light (m) 🧊 Vol. X"),
-      playlist("4", "House Mix 🔴 Red Light (m) 🔴 Vol. 6"),
-      playlist("5", "House Mix 🧊 Cyan Light (f) 🧊 Vol. X"),
+  it("zet bij een gelijk aantal de laagste BPM vooraan, en daarbinnen de kleuren in de volgorde van Planned", () => {
+    const ids = preparationPlaylists([
+      playlist("1", "Cyan Light (f) 🧊 176BPM EDM"),
+      playlist("2", "Green Light (f) 🟢 EDM 128BPM"),
+      playlist("3", "Cyan Light (m) 🧊 128BPM EDM"),
+      playlist("4", "EDM 128BPM 🔴 Red Light (m) 🔴 Vol. 6"),
+      playlist("5", "Cyan Light (f) 🧊 EDM 128BPM"),
     ]).map((p) => p.playlist.id);
-    expect(names).toEqual(["5", "3", "2", "1"]);
+    expect(ids).toEqual(["5", "3", "2", "1"]);
+  });
+});
+
+describe("preparationMoveTargets", () => {
+  it("geeft de andere werkbakken, die met dezelfde BPM eerst", () => {
+    const van = playlist("1", "Green Light (f) 🟢 EDM 128BPM");
+    const ids = preparationMoveTargets(
+      [
+        playlist("2", "Blue Light (f) 🔵 EDM 112BPM"),
+        playlist("3", "Red Light (f) 🔴 EDM 128BPM"),
+        van,
+        playlist("4", "Blue Light (f) 🔵 EDM 128BPM"),
+        playlist("5", "EDM 128BPM 🟢 Green Light (f) 🟢 Vol. 3"),
+      ],
+      van,
+    ).map((p) => p.id);
+    expect(ids).toEqual(["4", "3", "2"]);
   });
 });
 
 describe("preparationTitlesOf", () => {
   it("geeft elke werkbak-pagina de playlistnaam", () => {
-    expect(preparationTitlesOf([playlist("abc", "House Mix 🟢 Green Light (f) 🟢 Vol. X")])).toEqual({
-      [preparationHref("abc")]: "House Mix 🟢 Green Light (f) 🟢 Vol. X",
+    expect(preparationTitlesOf([playlist("abc", "Green Light (f) 🟢 EDM 128BPM")])).toEqual({
+      [preparationHref("abc")]: "Green Light (f) 🟢 EDM 128BPM",
     });
   });
 });

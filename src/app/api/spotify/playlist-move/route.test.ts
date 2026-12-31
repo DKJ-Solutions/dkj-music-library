@@ -34,8 +34,8 @@ beforeEach(() => {
   vi.mocked(readSnapshot).mockReturnValue({
     syncedAt: "x",
     playlists: [
-      { id: FROM, name: "Purple Mix Vol. X", snapshotId: "from1", tracks: [item(TRACK), item("b".repeat(22))] },
-      { id: TO, name: "Blue Mix Vol. X", snapshotId: "to1", tracks: [item("c".repeat(22))] },
+      { id: FROM, name: "Purple Light (f) 🟣 EDM 128BPM", snapshotId: "from1", tracks: [item(TRACK), item("b".repeat(22))] },
+      { id: TO, name: "Blue Light (f) 🔵 EDM 128BPM", snapshotId: "to1", tracks: [item("c".repeat(22))] },
       { id: OTHER, name: "Gewoon een playlist", snapshotId: "o1", tracks: [] },
     ],
   } as never);
