@@ -2,7 +2,47 @@
 
 ## [Unreleased]
 
-**38 / 54 minor entries** <!-- pending-tally -->
+**40 / 56 minor entries** <!-- pending-tally -->
+
+### DEPLOY: fix/179-mix-bpm-field · 20261231-134159Z
+
+A mix's BPM comes from the `bpm` field of the mix source; the file name is only the fallback. It corrects mix 20220606, a drum and bass mix whose file name says 128 (#179).
+
+**Score:** 2
+
+#### What makes this deploy extra special
+
+The Cyan Light (f) drum and bass mix now shows 176 BPM instead of 128.
+
+**Score:** 2
+
+#### Pull Request
+
+Read a mix's BPM from the bpm field of the mix source
+
+[PR #191](https://github.com/DKJ-Solutions/dkj-music-library/pull/191)
+
+---
+
+### DEPLOY: fix/180-track-tokens-diacritics · 20261231-133726Z
+
+The mix matcher treats a name with and without accents as the same word, so René LaVice in one source matches Rene LaVice in the other. Before, the accented word was cut in two and dropped, which lowered the match score of a mix (#180).
+
+**Score:** 2
+
+#### What makes this deploy extra special
+
+The match percentage of mixes with accented artist names is right. On the current library no mix changes status.
+
+**Score:** 1
+
+#### Pull Request
+
+Fold accents before matching mix tracks to playlists
+
+[PR #190](https://github.com/DKJ-Solutions/dkj-music-library/pull/190)
+
+---
 
 ### DEPLOY: fix/178-volume-spotify · 20261231-133318Z
 

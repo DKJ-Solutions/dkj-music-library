@@ -137,12 +137,15 @@ const STOPWORDS: ReadonlySet<string> = new Set([
 /** Splitst een reeks track-regels in een woordenzak. Haakjes-inhoud (remix-/feat-vermeldingen)
  *  vervalt: de JSON en Spotify noteren die verschillend, terwijl artiest + titel wél overeenkomen.
  *  Woorden korter dan 4 letters vervallen ook -- die dragen te weinig onderscheid en de JSON schrijft
- *  "Artist - Title" in één string, dus we kunnen niet op veldgrens vertrouwen. */
+ *  "Artist - Title" in één string, dus we kunnen niet op veldgrens vertrouwen. Accenten vervallen vóór de
+ *  opschoning: anders breekt "René" af tot "ren", en valt dat woord in één van de twee bronnen weg. */
 export function trackTokens(lines: readonly string[]): Set<string> {
   const out = new Set<string>();
   for (const line of lines) {
     const cleaned = (line ?? "")
       .toLowerCase()
+      .normalize("NFD")
+      .replace(/\p{M}/gu, "")
       .replace(/\(.*?\)|\[.*?\]/g, " ")
       .replace(/[^a-z0-9]+/g, " ");
     for (const word of cleaned.split(" ")) {
