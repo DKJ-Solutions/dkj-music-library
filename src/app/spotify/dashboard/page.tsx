@@ -16,6 +16,9 @@ import {
   sumTracksByWorld,
   topDuplicateArtists,
 } from "@/lib/spotify/dashboardStats";
+import { readRegister } from "@/lib/library/readRegister";
+import { buildMoodGrid } from "@/lib/library/moodGrid";
+import { MoodHeatmap } from "@/components/spotify/MoodHeatmap";
 import { DashboardOverview } from "@/components/spotify/DashboardOverview";
 import { pageTitle } from "@/lib/pages";
 
@@ -34,6 +37,10 @@ export default function SpotifyDashboardPage() {
   // twee keer aanroepen alleen om ook de duplicate-artist-samenvatting te voeden.
   const dedup = snapshot ? computeDedupSummary(snapshot) : null;
 
+  // Het Music Mood Colours-raster telt de tracks van de bibliotheek, niet de snapshot, dus het staat er ook
+  // op een machine zonder sync (#181).
+  const register = readRegister();
+
   return (
     <main className="page-column">
       <header className="masthead">
@@ -44,6 +51,14 @@ export default function SpotifyDashboardPage() {
           read-only snapshot als de playlist manager. Er wordt niets naar Spotify teruggeschreven.
         </p>
       </header>
+
+      {"error" in register ? (
+        <section className="layer">
+          <p className="empty-note">De bibliotheek kon niet worden gelezen: {register.error}.</p>
+        </section>
+      ) : (
+        register.rows.length > 0 && <MoodHeatmap grid={buildMoodGrid(register.rows)} />
+      )}
 
       {!snapshot || !enriched || !dedup ? (
         <section className="layer">

@@ -520,6 +520,16 @@ describe("TrackRegister", () => {
     expect(bodyRows()).toHaveLength(1);
   });
 
+  it("opent op het filter uit de link, en niet op de opgeslagen stand", () => {
+    window.localStorage.setItem(REGISTER_PREFS_KEY, JSON.stringify({ genre: "OST" }));
+    const mixed = [row(1, { bpm: "128BPM", album: "Green Light (f)" }), row(2, { bpm: "128BPM" }), row(3, { genre: "OST" })];
+    render(<TrackRegister rows={mixed} artistCount={1} linkBpm="128BPM" linkAlbum="Green Light (f)" />);
+    expect((screen.getByLabelText(/dkj_bpm/) as HTMLSelectElement).value).toBe("128BPM");
+    expect((screen.getByLabelText(/dkj_album/) as HTMLSelectElement).value).toBe("Green Light (f)");
+    expect((screen.getByLabelText(/dkj_genre/) as HTMLSelectElement).value).toBe("");
+    expect(bodyRows()).toHaveLength(1);
+  });
+
   it("rendert gewoon met de standaardstand bij corrupte localStorage, en negeert een onbekende dkj_genre", () => {
     window.localStorage.setItem(REGISTER_PREFS_KEY, "{niet-geldige-json");
     render(<TrackRegister rows={rows} artistCount={1} />);

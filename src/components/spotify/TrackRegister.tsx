@@ -134,6 +134,10 @@ interface TrackRegisterProps {
   /** Alleen met `compact`, voor de pagina van één playlist: de rijen zijn te verslepen en een sleepactie
    *  verplaatst de track ook in de playlist op Spotify (Dave, 31 oktober 2026). */
   playlistOrder?: PlaylistOrderProps;
+  /** dkj_bpm en dkj_album uit de link waarmee de pagina geopend is (registerFilterFromQuery). Is er een van
+   *  de twee, dan opent het register op precies dat filter in plaats van op de opgeslagen stand. */
+  linkBpm?: string;
+  linkAlbum?: string;
 }
 
 /** Tekst met de zoekterm gemarkeerd (accent-ongevoelig, eerste treffer). */
@@ -877,7 +881,7 @@ const COMPACT_COLUMNS: readonly Column[] =Object.entries(COMPACT_WIDTHS).flatMap
   return column && width ? [{ ...column, width }] : [];
 });
 
-export function TrackRegister({ rows: serverRows, artistCount, compact = false, playlistOrder }: TrackRegisterProps) {
+export function TrackRegister({ rows: serverRows, artistCount, compact = false, playlistOrder, linkBpm, linkAlbum }: TrackRegisterProps) {
   const router = useRouter();
   const [refreshing, startRefresh] = useTransition();
   // De volgorde die je net versleept hebt, over de rijen van de server heen gelegd tot de pagina na het
@@ -970,10 +974,14 @@ export function TrackRegister({ rows: serverRows, artistCount, compact = false, 
   // render-afgeleide state: lezen vóór mount zou de server-HTML en de client-HTML laten verschillen.
   useEffect(() => {
     if (compact) return;
+    const linked = linkBpm !== undefined || linkAlbum !== undefined;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- eenmalig herstel ná mount, zie hierboven.
-    applyPrefs(loadRegisterPrefs(PREFS_OPTIONS));
+    applyPrefs(linked ? { ...DEFAULT_PREFS, bpm: linkBpm ?? "", album: linkAlbum ?? "" } : loadRegisterPrefs(PREFS_OPTIONS));
     setRestored(true);
-  }, [compact]);
+    // Het filter uit de link geldt één keer: bleef het in de URL staan, dan zou herladen elke latere
+    // wijziging van het filter ongedaan maken.
+    if (linked) window.history.replaceState(null, "", window.location.pathname);
+  }, [compact, linkBpm, linkAlbum]);
 
   // Bewaart elke wijziging, zodra het herstel hierboven gedaan is. `page` telt bewust niet mee: een
   // nieuw bezoek begint altijd op pagina 1.

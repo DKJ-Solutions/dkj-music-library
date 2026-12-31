@@ -5,14 +5,21 @@
 // als de andere spotify-routes: de rijen komen uit readRegister.ts, de weergave uit TrackRegister.tsx.
 import Link from "next/link";
 import { readRegister } from "@/lib/library/readRegister";
+import { registerFilterFromQuery } from "@/lib/library/moodGrid";
 import { TrackRegister } from "@/components/spotify/TrackRegister";
 import { pageTitle } from "@/lib/pages";
 
 // De bibliotheek kan buiten de build wijzigen (een sync, een import), dus geen static prerender.
 export const dynamic = "force-dynamic";
 
-export default function TrackRegisterPage() {
+export default async function TrackRegisterPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const register = readRegister();
+  // Een vak van de heatmap op /spotify/dashboard linkt hierheen met ?bpm=...&album=... (#181).
+  const { bpm, album } = registerFilterFromQuery(await searchParams);
 
   return (
     <main className="page-column wrap--full">
@@ -39,7 +46,7 @@ export default function TrackRegisterPage() {
           </p>
         </section>
       ) : (
-        <TrackRegister rows={register.rows} artistCount={register.artistCount} />
+        <TrackRegister rows={register.rows} artistCount={register.artistCount} linkBpm={bpm} linkAlbum={album} />
       )}
     </main>
   );

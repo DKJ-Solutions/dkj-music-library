@@ -22,17 +22,28 @@
 
 ### CREATE
 
-- [ ] TODO: the first step of this branch
+- [x] `moodGrid.ts` counts the library's tracks per tempo, variant and colour, and what is not placed yet.
+- [x] `MoodHeatmap.tsx` renders the 5 x 32 grid at the top of `/spotify/dashboard`.
+- [x] The track register opens on the tempo and album in its URL (`?bpm=...&album=...`).
 
 ### TEST
 
+- [x] Tests for the counts, the shades, the link round trip and the register opening on a linked filter.
+- [x] Headless Chrome at 1280 x 800: the grid fits one screen, and cell 128BPM Green Light (f) shows 223, as does the register it opens.
+- [x] Text contrast on every shade computed for all twelve themes.
+- [ ] The owner's look at the heatmap on `/spotify/dashboard`.
+
 ### DEPLOY: feat/181-music-mood-heatmap
 
-**Score:**
+The dashboard opens with a heatmap of the whole Music Mood Colours grid: five tempos by four variants by eight colours, with the number of tracks in each group. A darker or stronger shade means more tracks, and a dashed cell is a group that is still empty. A line under the grid counts the tracks that are not placed yet, with links to the ones missing a tempo or an album. The track register can now be opened on a tempo and album from a link (#181).
+
+**Score:** 3
 
 #### What makes this deploy extra special
 
-**Score:**
+One view shows which groups have enough tracks for a mix and which are still empty. Clicking a cell opens exactly those tracks in the register, replacing the filter that was saved there.
+
+**Score:** 4
 
 #### Pull Request
 
