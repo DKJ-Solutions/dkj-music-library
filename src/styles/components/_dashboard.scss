@@ -161,7 +161,8 @@ $dedup-columns: minmax(150px, 2fr) minmax(120px, 1.4fr) 74px minmax(160px, 2fr);
 }
 
 @media (max-width: 720px) {
-  $dedup-columns-compact: minmax(120px, 2fr) 0 60px 0;
+  // Alleen de zichtbare kolommen: een verborgen cel verlaat het raster, dus een 0-breed spoor schuift de rest op (#197).
+  $dedup-columns-compact: minmax(120px, 2fr) 60px;
 
   .dedup-col-heads,
   .dedup-row {
