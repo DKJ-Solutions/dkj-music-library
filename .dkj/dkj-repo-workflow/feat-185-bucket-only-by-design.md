@@ -28,7 +28,10 @@ Decision on #185 (December 31, 2026): 28 older mixes stay in the colour buckets 
 - [x] `src/lib/mixes/bucketOnlyByDesign.ts`: the 28 mix IDs. A list and not a rule on colour, so a new purple mix without a playlist still shows up as a gap.
 - [x] The bridge shows them in their own group and counter; the playlist manager leaves them out of its gap list and of the total it compares against.
 - [x] On Spotify, on the owner's yes (2026-12-31): the two stray playlists renamed without `Vol. 1`, `5Tqvfg7RqWvLqLMi4btny1` filled for 20230121 (21 tracks), and `5M5N4zJms1bMsLanqDWGOH` created for 20260726 (29 tracks, public like its siblings). Read back: names, counts and track order match.
-- [ ] The owner's look at the bridge page.
+- [x] On the owner's look (2026-12-31), Spotify and mp3 locations are told apart: every mix has a column "Op Spotify" and a column "Mp3 op pc" (`src/lib/mixes/mixFiles.ts`), and the groups say "Spotify-emmer".
+- [x] `scanMusicFolder` skips the recycle bin and `System Volume Information`, so a whole drive can be the music folder.
+- [x] The two compact grids of the bridge no longer reserve a track for a hidden column, which broke the page below 860px.
+- [ ] The owner's look at the bridge page with the two columns.
 
 #### Track IDs, in mix order
 
@@ -45,16 +48,20 @@ Decision on #185 (December 31, 2026): 28 older mixes stay in the colour buckets 
 - [x] `bucketOnlyByDesign.test.ts`: the size of the list, a mix that does get its own playlist, both counters.
 - [x] The real pages against the snapshot of 2026-12-23: 1 bucket-only, 1 not found, 28 by design; the playlist manager compares 48 against 50 instead of 78.
 
+- [x] `mixFiles.test.ts` and `scanMusicFolder.test.ts` cover the mp3 count and the skipped folders.
+- [x] On the real page: 78 mixes with an mp3 count, 63 of them complete.
+
 ### DEPLOY: feat/185-bucket-only-by-design
 
 The 28 older mixes that live in the colour buckets on purpose no longer count as a gap, so the bridge and the
-playlist manager show only mixes that still need a playlist.
+playlist manager show only mixes that still need a playlist. The bridge also shows, per mix, where it is on
+Spotify and how many of its tracks have a file in the local music folder.
 
 **Score:** 3
 
 #### What makes this deploy extra special
 
-The comparison page shows which mixes still need their own playlist, without 28 rows nothing has to be done about.
+The comparison page shows which mixes still need their own playlist, without 28 rows nothing has to be done about, and tells per mix which tracks have no mp3 on the pc.
 
 **Score:** 3
 

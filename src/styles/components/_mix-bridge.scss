@@ -4,8 +4,9 @@
 // hier alleen de gridtabel, in dezelfde compacte-rijen-geest als _playlist-list.scss (geen zware
 // kaarten, want ~80 rijen moeten scanbaar blijven).
 //
-// Zeven kolommen: mix · dimensies · genre · bpm · tracks · playlist · match.
-$mix-link-columns: minmax(180px, 2.2fr) 150px 110px 62px 56px minmax(160px, 2fr) 52px;
+// Acht kolommen: mix · dimensies · genre · bpm · tracks · op Spotify · match · mp3 op pc. De laatste drie zijn
+// de twee locaties van een mix: Spotify (playlist en match) en de muziekmap op de pc.
+$mix-link-columns: minmax(180px, 2.2fr) 150px 110px 62px 56px minmax(160px, 2fr) 52px 60px;
 
 .mix-link-heads {
   display: grid;
@@ -22,7 +23,8 @@ $mix-link-columns: minmax(180px, 2.2fr) 150px 110px 62px 56px minmax(160px, 2fr)
 
 .mix-link-heads span:nth-child(4),
 .mix-link-heads span:nth-child(5),
-.mix-link-heads span:nth-child(7) {
+.mix-link-heads span:nth-child(7),
+.mix-link-heads span:nth-child(8) {
   text-align: center;
 }
 
@@ -147,6 +149,18 @@ $mix-link-columns: minmax(180px, 2.2fr) 150px 110px 62px 56px minmax(160px, 2fr)
   color: var(--primary-muted);
   font-variant-numeric: tabular-nums;
   text-align: center;
+}
+
+.mix-link-row .mix-files {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--status-critical);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.mix-link-row .mix-files[data-complete="true"] {
+  color: var(--status-done);
 }
 
 // Op de harde sleutel gekoppeld (het mix-ID uit de playlistbeschrijving, zie mixIdTag.ts): dan is het
@@ -343,7 +357,8 @@ $mix-key-columns: minmax(180px, 2fr) 82px minmax(120px, 1.2fr) minmax(150px, 1.6
 @media (max-width: 860px) {
   // De mix-kolom en "staat er nu" vallen weg: het ID zit al in de sleutel ernaast, en waar je naar kijkt
   // is wat er kómt te staan.
-  $mix-key-columns-compact: minmax(140px, 2fr) 0 0 minmax(150px, 1.8fr) 72px;
+  // Een verborgen kolom krijgt geen eigen spoor: display: none haalt hem uit het raster, en dan schuift de rest op.
+  $mix-key-columns-compact: minmax(140px, 2fr) minmax(150px, 1.8fr) 72px;
 
   .mix-key-heads,
   .mix-key-row {
@@ -407,9 +422,9 @@ $mix-key-columns: minmax(180px, 2fr) 82px minmax(120px, 1.2fr) minmax(150px, 1.6
 }
 
 @media (max-width: 860px) {
-  // Dimensies, genre en de match-score vallen weg; mix, bpm, tracks en de playlist blijven -- dat is
+  // Dimensies, genre en de match-score vallen weg; mix, bpm, tracks, de playlist en de mp3-telling blijven -- dat is
   // het minimum om de weerspiegeling te kunnen lezen.
-  $mix-link-columns-compact: minmax(140px, 2fr) 0 0 56px 52px minmax(120px, 1.6fr) 0;
+  $mix-link-columns-compact: minmax(140px, 2fr) 56px 52px minmax(120px, 1.6fr) 52px;
 
   .mix-link-heads,
   .mix-link-row {
