@@ -18,7 +18,7 @@
 # not cosmetic: the check read a file containing only the @-import, found no roster rows, and reported
 # every specialist as missing -- naming CLAUDE.md as the place to fix it, while this bootstrap's own
 # next-steps block says the roster does NOT go there (inbound #333).
-$script:RosterPath = '.dkj/dkj-specialists/SPECIALISTS.md'
+$script:RosterPath = '.dkj/dkj-specialists/dkj-specialists.md'
 
 function Get-RosterPath {
     return $script:RosterPath
@@ -458,7 +458,7 @@ function Get-AlwaysOnBudget {
 # both records and added the other parking labels the sweeps set: 'dossier' -> 'record' ->
 # 'awaiting-more-recurrences' -> 'awaiting-recurrences' (upstream #2723, #2904), and 'needs-decision' ->
 # 'awaiting-decision' -> 'awaiting-decision-dev' (upstream #2741, #2890). This list mirrors the
-# built-in set in dkj-policy v6.9.0's adopt-triage-labels.ps1 entry for entry, so adopt-triage-labels
+# built-in set in dkj-repo-workflow v8.23.0's adopt-triage-labels.ps1 entry for entry, so adopt-triage-labels
 # prints the labels a sweep actually sets. When the plugin's set moves again, copy it here unchanged.
 $script:TriageLabels = @(
     [pscustomobject]@{ Name = 'prio-1'; Color = 'FFA726'; Description = 'Priority 1 of 4 (lowest) -- nobody is waiting for it' }
@@ -466,25 +466,28 @@ $script:TriageLabels = @(
     [pscustomobject]@{ Name = 'prio-3'; Color = 'E0321A'; Description = 'Priority 3 of 4 -- do this before the ordinary backlog' }
     [pscustomobject]@{ Name = 'prio-4'; Color = 'B60205'; Description = 'Priority 4 of 4 (highest) -- takes precedence over other work' }
     [pscustomobject]@{ Name = 'awaiting-recurrences'; Color = '5319E7'; Description = 'Collects every instance of one recurring problem until its root cause is fixed' }
-    [pscustomobject]@{ Name = 'awaiting-decision-dev'; Color = '5319E7'; Description = 'Waiting on the owner''s choice -- parks the issue so no session picks it up' }
+    [pscustomobject]@{ Name = 'awaiting-decision-dev'; Color = '5319E7'; Description = 'Waiting on a developer''s choice: the named decider, else the owner -- no session picks it up' }
     [pscustomobject]@{ Name = 'awaiting-decision-client'; Color = '5319E7'; Description = 'Waiting on the client''s choice -- parks the issue so no session picks it up' }
-    [pscustomobject]@{ Name = 'awaiting-review-dev'; Color = '5319E7'; Description = 'Waiting on the dev''s review by eye -- parks the issue so no session picks it up' }
+    [pscustomobject]@{ Name = 'awaiting-review-dev'; Color = '5319E7'; Description = 'Waiting on a developer''s look: the named decider, else the owner -- no session picks it up' }
     [pscustomobject]@{ Name = 'awaiting-review-client'; Color = '5319E7'; Description = 'Waiting on the client''s review by eye -- parks the issue so no session picks it up' }
     [pscustomobject]@{ Name = 'awaiting-pull'; Color = '5319E7'; Description = 'Waiting on another issue to land through a pull request -- parks the issue so no session picks it up' }
     [pscustomobject]@{ Name = 'awaiting-pull-external'; Color = '5319E7'; Description = 'Waiting on a pull request in another repo -- parks the issue so no session picks it up' }
     [pscustomobject]@{ Name = 'awaiting-action-external'; Color = '5319E7'; Description = 'Waiting on an external event or date -- parks the issue so no session picks it up' }
-    [pscustomobject]@{ Name = 'awaiting-action-dev'; Color = '5319E7'; Description = 'Waiting on an act only the owner performs -- parks the issue so no session picks it up' }
+    [pscustomobject]@{ Name = 'awaiting-action-dev'; Color = '5319E7'; Description = 'Waiting on a developer''s act: the named decider, else the owner -- no session picks it up' }
     [pscustomobject]@{ Name = 'awaiting-release'; Color = '5319E7'; Description = 'Waiting on the next release -- parks the issue so no session picks it up' }
     [pscustomobject]@{ Name = 'awaiting-release-external'; Color = '5319E7'; Description = 'Waiting on a release of another repo -- parks the issue so no session picks it up' }
     [pscustomobject]@{ Name = 'awaiting-recurrences-first'; Color = '5319E7'; Description = 'Waiting on a first reproducible recurrence -- parks the issue so no session picks it up' }
+    [pscustomobject]@{ Name = 'awaiting-session-dev'; Color = '5319E7'; Description = 'Workable, but needs a dedicated session -- parks the issue so no sweep picks it up' }
 )
 
 function Get-TriageLabels {
     <# The canonical triage labels this workflow's consumers are invited to share -- the four
-       priority rungs 'prio-1' (lowest) through 'prio-4' (highest), plus 'awaiting-recurrences', the
-       kind label for a collecting issue, and the awaiting-* parking labels a sweep sets (e.g.
-       'awaiting-decision-dev' for an issue awaiting the owner's choice) -- as an array of objects
-       with Name, Color and Description (the exact fields
+       priority rungs 'prio-1' (lowest) through 'prio-4' (highest), plus 'awaiting-recurrences', the kind label for
+       a collecting issue, and the twelve parking labels 'awaiting-decision-dev' (an issue awaiting a developer's
+       choice: the decider its parking comment names, else the owner, #4208), 'awaiting-decision-client' (an issue awaiting a choice from the client or requester outside the
+       dev team), 'awaiting-review-dev' (an issue awaiting the dev's look at a visible result), 'awaiting-review-client' (an issue awaiting the client's look), 'awaiting-pull' (an issue awaiting another issue's pull request), 'awaiting-pull-external' (an issue awaiting a pull request outside this repo until its work is available here), 'awaiting-action-external' (an issue
+       awaiting an external event or date), 'awaiting-action-dev' (an issue awaiting a developer's act,
+       the named decider's or else the owner's), 'awaiting-release' (an issue awaiting the next release), 'awaiting-release-external' (an issue awaiting a release of another repo), 'awaiting-recurrences-first' (an issue awaiting its first reproducible recurrence) and 'awaiting-session-dev' (a workable issue too large for one sweep turn, awaiting a dedicated session) -- as an array of objects with Name, Color and Description (the exact fields
        a `gh label create` call needs). Read by adopt-triage-labels.ps1, which composes and prints the
        create command for whichever of them this repo's tracker is missing; it never creates a label
        itself. Optional in the script contract -- a consumer that has not answered this seam gets the

@@ -48,6 +48,14 @@
 # those runners exist to close. Without the scope the merge fails with a 403, loudly; it can never
 # merge without folding.
 #
+# AND IT NEEDS TWO READ SCOPES THE JOB TOKEN'S permissions: BLOCK CANNOT LEND IT (#4447, #4617):
+# Actions and Issues, each Read-only -- ship-pr reads workflow runs and the issues it closes AS THIS
+# TOKEN. It does NOT read the checks as this token, because it cannot: a fine-grained PAT is offered
+# no Checks permission at all (GitHub Apps only), so it reads zero check runs on every poll and the
+# green check "never registers". The Ship it step therefore hands ship-pr the job token as
+# SHIP_CHECKS_TOKEN, and every check read goes out under that, on the checks: and statuses: below.
+# A public repository needs neither read scope.
+#
 # ONE SWEEP AT A TIME, REPO-WIDE, AND NOT CANCELLED: this job merges and folds, and two concurrent
 # sweeps would race to ship the SAME pull request. A sweep re-reads the tracker when it starts, so a
 # dropped duplicate pending run costs nothing.
@@ -135,7 +143,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: DKJ-Solutions/dkj-marketplace
-          ref: 6db57517452ba00a4d1abc6ea16c6af5868bc1e3 # v7.0.0
+          ref: 3f938091623609c2b7e14b43304870580c634f70 # v8.23.0
           path: .workflow-scripts
           persist-credentials: false
 
@@ -191,6 +199,8 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ secrets.FOLD_PUSH_TOKEN }}
+          # The check reads go out under the job token (#4617): a fine-grained PAT cannot read checks.
+          SHIP_CHECKS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
           CLAUDE_PROJECT_DIR: ${{ github.workspace }}/pr-branch
           SHIP_BRANCH: ${{ steps.pick.outputs.branch }}
@@ -237,12 +247,50 @@ jobs:
           # BECAUSE its required check is green on this exact head, and that certificate is what the
           # merge is allowed on. Re-running the local gates here would prove nothing it does not carry.
           Write-Host "merge-on-green: running ship-pr.ps1 (trusted-tree mode) on '$env:SHIP_BRANCH' for PR #$env:SHIP_PR"
+          # ran=true only once ship-pr itself runs (#4449): a refusal above is not its verdict on this head.
+          'ran=true' | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
           powershell -NoProfile -ExecutionPolicy Bypass -File .workflow-scripts/plugins/dkj-repo-workflow/scripts/release/ship-pr.ps1 -TrustedRoot (Join-Path $env:GITHUB_WORKSPACE 'trusted-main') -SkipLint -SkipTests
           $shipExit = $LASTEXITCODE
+          "exit=$shipExit" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
           # 75 is ship-pr's held-merge refusal (Get-MergeHeldExitCode, #4198): GitHub did not confirm the
           # merge after a 5xx or a held lock. The step still fails; held=true asks the job below to retry.
           if ($shipExit -eq 75) { 'held=true' | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8 }
           exit $shipExit
+
+      # A refusal that is not a held merge is recorded against the head (#4449): the picker takes the
+      # LOWEST-numbered eligible pull request, so one ship-pr keeps refusing would starve every armed pull
+      # request above it. A label plus a marker comment; Get-MergeOnGreenRefusedHead skips that head until
+      # a push, a person removing the label, or a session's ship-pr re-arming it. Best-effort.
+      - name: Refused -- record the head so the queue moves on
+        if: ${{ always() && steps.ship.outputs.ran == 'true' && steps.ship.outputs.held != 'true' && steps.ship.outputs.exit != '' && steps.ship.outputs.exit != '0' }}
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.FOLD_PUSH_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          SHIP_PR: ${{ steps.pick.outputs.pr }}
+          SHIP_SHA: ${{ steps.pick.outputs.sha }}
+          SHIP_EXIT: ${{ steps.ship.outputs.exit }}
+        run: |
+          . ./.workflow-scripts/plugins/dkj-repo-workflow/scripts/lib/merge-on-green-lib.ps1
+          $runUrl = "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID"
+          $body = Get-MergeOnGreenRefusalComment -Sha $env:SHIP_SHA -ExitCode $env:SHIP_EXIT -RunUrl $runUrl
+          if (-not $body -or $env:SHIP_PR -notmatch '\A\d+\z') { Write-Warning 'merge-on-green: the refusal could not be described safely, so it was not recorded (#4449).'; exit 0 }
+          $view = gh pr view $env:SHIP_PR --json state,labels,headRefOid | ConvertFrom-Json
+          $armed = Test-MergeOnGreenArmed -Record $view
+          if (-not $view -or $view.state -ne 'OPEN' -or -not $armed -or $view.headRefOid -ne $env:SHIP_SHA) {
+            Write-Host "merge-on-green: PR #$($env:SHIP_PR) is no longer open, armed and on the refused head -- nothing to record (#4449)."
+            exit 0
+          }
+          $refused = Get-MergeOnGreenRefusedLabel
+          gh pr edit $env:SHIP_PR --add-label $refused
+          if ($LASTEXITCODE -ne 0) {
+            gh label create $refused --color 'B60205' --description 'merge-on-green refused this head; skipped until a push or until this label is removed'
+            gh pr edit $env:SHIP_PR --add-label $refused
+          }
+          if ($LASTEXITCODE -ne 0) { Write-Warning "merge-on-green: could not label PR #$($env:SHIP_PR) '$refused', so the next sweep picks it again (#4449)."; exit 0 }
+          gh pr comment $env:SHIP_PR --body $body
+          if ($LASTEXITCODE -ne 0) { Write-Warning "merge-on-green: could not post the refusal marker on PR #$($env:SHIP_PR), so the next sweep picks it again (#4449)."; exit 0 }
+          Write-Host "merge-on-green: recorded the refusal of PR #$($env:SHIP_PR) at $($env:SHIP_SHA) -- later sweeps take the next armed pull request (#4449)."
 
       # The next sweep is planned here, out of the pinned plugin tree this job already holds, so the
       # redispatch job below needs no checkout (#4198). No token, no gh; the counter arrives through env:
